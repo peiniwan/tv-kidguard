@@ -1,0 +1,19 @@
+# Gradle / Android
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing material and local config: never commit these
+keystore.properties
+*.jks
+*.keystore
+config.ini
+
+# Built APKs (attach them to a GitHub Release instead)
+*.apk

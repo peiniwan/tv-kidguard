@@ -1,0 +1,11 @@
+# KidGuard 配置示例：复制为 config.ini 后按需修改，再运行 tools/install.bat 或
+#   python tools/kidguard_adb.py install
+# 不建 config.ini 也可以，直接用命令行参数 --pin / --limit。
+
+# 4 位家长密码。不写则保持出厂默认 1234（强烈建议改掉）。
+# pin = 4826
+
+# 每个 App 每天的可用分钟数，一行一个；不写就不限制任何 App（限额是按需开启的）。
+# 包名可以在电视/手机的「应用信息」里看，或运行：adb shell pm list packages
+# limit = com.example.video=30
+# limit = com.example.browser=45

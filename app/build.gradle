@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing is optional. Without keystore.properties the release build falls back to the
+// debug key, so `./gradlew assembleRelease` still produces an installable APK out of the box.
+// To sign with your own key, create keystore.properties in the repo root (git-ignored):
+//   storeFile=release.jks
+//   storePassword=...
+//   keyAlias=...
+//   keyPassword=...
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+def hasReleaseSigning = false
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+    hasReleaseSigning = keystoreProps['storeFile'] != null && keystoreProps['keyAlias'] != null
+}
+
+android {
+    namespace 'com.kidguard.tv'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.kidguard.tv'
+        // Runs on Android 6.0+ (API 23), TV or phone. Pure framework APIs: no AndroidX, no native code.
+        minSdk 23
+        targetSdk 34
+        versionCode 6
+        versionName '1.5'
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig hasReleaseSigning ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Deliberately empty: the app uses only framework APIs, so a build works offline once AGP is cached.
+dependencies {
+}

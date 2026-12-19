@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark, no action bar: every screen draws its own UI in Java, tuned for a 720p TV and a remote. -->
+    <style name="Theme.KidGuard" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">#FF4C8DFF</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>
