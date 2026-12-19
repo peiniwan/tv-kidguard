@@ -76,7 +76,10 @@ final class PinPad {
                 lp.setMargins(dp(6), dp(5), dp(6), dp(5));
                 key.setLayoutParams(lp);
                 key.setFocusable(true);
-                key.setFocusableInTouchMode(true);
+                // Do NOT set focusableInTouchMode(true): on a touchscreen the first tap on a
+                // not-yet-focused view is swallowed by requestFocus (View.onTouchEvent skips the
+                // click when focus was taken), so typing a PIN needed a double tap on every key.
+                // D-pad focus on TV still works because that mode is not touch mode.
                 key.setBackground(background(false));
                 key.setOnFocusChangeListener((v, hasFocus) -> v.setBackground(background(hasFocus)));
                 final String value = label;

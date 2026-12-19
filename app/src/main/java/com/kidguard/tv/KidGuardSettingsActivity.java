@@ -402,7 +402,8 @@ public final class KidGuardSettingsActivity extends Activity {
         lp.setMargins(0, 0, 0, dp(8));
         row.setLayoutParams(lp);
         row.setFocusable(true);
-        row.setFocusableInTouchMode(true);
+        // Not focusableInTouchMode: otherwise the first tap on a phone only focuses the row and
+        // does not click it (the same trap as in PinPad).
         row.setBackground(rowBackground(false));
         row.setOnFocusChangeListener((v, hasFocus) -> v.setBackground(rowBackground(hasFocus)));
         parent.addView(row);
