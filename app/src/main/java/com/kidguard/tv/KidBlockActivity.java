@@ -1,7 +1,7 @@
 package com.kidguard.tv;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -192,34 +192,27 @@ public final class KidBlockActivity extends Activity {
      * or go straight to the settings to set another app's allowance.
      */
     private void offerParentChoices() {
-        new AlertDialog.Builder(this)
-                .setTitle("家长操作")
-                .setItems(new String[]{
-                        "再给 " + KidGuard.BONUS_MINUTES + " 分钟",
-                        "重置今天（重新给一份完整时长）",
-                        "进入家长设置（改各个应用的时长）"
-                }, (dialog, which) -> {
-                    if (which == 0) {
-                        KidGuard.addBonus(this, pkg, KidGuard.BONUS_MINUTES * 60L);
-                        finish();
-                    } else if (which == 1) {
-                        KidGuard.resetToday(this, pkg);
-                        finish();
-                    } else {
-                        // The settings screen has its own PIN gate, so the extra is not a way around it.
-                        startActivity(new Intent(this, KidGuardSettingsActivity.class));
-                        finish();
-                    }
-                })
-                .setOnCancelListener(dialog -> {
-                    pad.reset();
-                    pad.focus();
-                })
-                .setNegativeButton("取消", (d, w) -> {
-                    pad.reset();
-                    pad.focus();
-                })
-                .show();
+        Dialog dialog = KidDialog.choose(this, "家长操作", new String[]{
+                "再给 " + KidGuard.BONUS_MINUTES + " 分钟",
+                "重置今天（重新给一份完整时长）",
+                "进入家长设置（改各个应用的时长）"
+        }, which -> {
+            if (which == 0) {
+                KidGuard.addBonus(this, pkg, KidGuard.BONUS_MINUTES * 60L);
+                finish();
+            } else if (which == 1) {
+                KidGuard.resetToday(this, pkg);
+                finish();
+            } else {
+                // The settings screen has its own PIN gate, so the extra is not a way around it.
+                startActivity(new Intent(this, KidGuardSettingsActivity.class));
+                finish();
+            }
+        }, "取消", null);
+        dialog.setOnDismissListener(d -> {
+            pad.reset();
+            pad.focus();
+        });
     }
 
     private int dp(int value) {
