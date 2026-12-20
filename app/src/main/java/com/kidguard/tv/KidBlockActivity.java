@@ -194,7 +194,7 @@ public final class KidBlockActivity extends Activity {
     private void offerParentChoices() {
         Dialog dialog = KidDialog.choose(this, "家长操作", new String[]{
                 "再给 " + KidGuard.BONUS_MINUTES + " 分钟",
-                "重置今天（重新给一份完整时长）",
+                "重置今天（已用清零，再给一份完整时长）",
                 "进入家长设置（改各个应用的时长）"
         }, which -> {
             if (which == 0) {

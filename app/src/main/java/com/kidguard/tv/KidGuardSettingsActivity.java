@@ -153,7 +153,7 @@ public final class KidGuardSettingsActivity extends Activity {
         totalRow = addRow(root, "");
         totalRow.setOnClickListener(v -> KidDialog.confirm(this,
                 "今天已看 " + KidGuard.formatDuration(KidGuard.totalUsedSeconds(this)),
-                "把今天所有应用的用量清零？", "清零", () -> {
+                "把所有应用今天的已用时长清零？\n各应用的每天限额保持不变。", "清零", () -> {
                     for (String pkg : KidGuard.limitedPackages(this)) KidGuard.resetToday(this, pkg);
                     refresh();
                     toast("今天的用量已清零");
@@ -283,7 +283,7 @@ public final class KidGuardSettingsActivity extends Activity {
         backgroundRow.setText("系统自启动 / 省电设置\n点这里打开应用详情，允许自启动、电池不限制（部分机型需要）");
 
         totalRow.setText("今天总共看了 " + KidGuard.formatDuration(KidGuard.totalUsedSeconds(this))
-                + "\n重置今天所有用量，孩子重新获得完整时长");
+                + "\n清零今天所有已用时长（各应用限额不变）");
 
         refreshApps();
     }
@@ -341,9 +341,11 @@ public final class KidGuardSettingsActivity extends Activity {
     }
 
     private void pickLimit(String pkg, String label) {
+        int current = KidGuard.limitMinutes(this, pkg);
         String[] items = new String[LIMIT_CHOICES.length];
         for (int i = 0; i < LIMIT_CHOICES.length; i++) {
-            items[i] = LIMIT_CHOICES[i] == 0 ? "不限时长" : LIMIT_CHOICES[i] + " 分钟 / 天";
+            items[i] = (LIMIT_CHOICES[i] == 0 ? "不限时长" : LIMIT_CHOICES[i] + " 分钟 / 天")
+                    + (LIMIT_CHOICES[i] == current ? "  （当前）" : "");
         }
         KidDialog.choose(this, label, items, which -> {
             KidGuard.setLimitMinutes(this, pkg, LIMIT_CHOICES[which]);
@@ -352,10 +354,10 @@ public final class KidGuardSettingsActivity extends Activity {
             }
             KidGuardService.start(this);
             refresh();
-        }, "重置今天", () -> {
+        }, "清零已用", () -> {
             KidGuard.resetToday(this, pkg);
             refresh();
-            toast(label + " 今天的用量已清零");
+            toast(label + " 今天的已用时长已清零（限额不变）");
         });
     }
 
