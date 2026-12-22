@@ -44,7 +44,18 @@ public final class KidGuard {
         SharedPreferences p = prefs(ctx);
         String day = today();
         if (!day.equals(p.getString(KEY_DAY, ""))) {
-            p.edit().putString(KEY_DAY, day).putLong(KEY_TOTAL, 0L).apply();
+            // New day: drop yesterday's per-app counters too, otherwise the prefs file keeps
+            // growing forever with one used:/bonus: key per app per day.
+            SharedPreferences.Editor e = p.edit();
+            String usedPrefix = "used:" + day + ":";
+            String bonusPrefix = "bonus:" + day + ":";
+            for (String key : p.getAll().keySet()) {
+                if ((key.startsWith("used:") && !key.startsWith(usedPrefix))
+                        || (key.startsWith("bonus:") && !key.startsWith(bonusPrefix))) {
+                    e.remove(key);
+                }
+            }
+            e.putString(KEY_DAY, day).putLong(KEY_TOTAL, 0L).apply();
         }
     }
 
@@ -158,9 +169,26 @@ public final class KidGuard {
         return (m / 60) + " 小时 " + (m % 60) + " 分钟";
     }
 
-    /** Wipes today's counters for one app, from the parent screen. */
+    /** Wipes today's counters for one app, and keeps the day total in step with it. */
     static void resetToday(Context ctx, String pkg) {
         SharedPreferences p = prefs(ctx);
-        p.edit().remove(usedKey(pkg)).remove(bonusKey(pkg)).apply();
+        String key = usedKey(pkg);
+        long removed = p.getLong(key, 0L);
+        long total = Math.max(0L, p.getLong(KEY_TOTAL, 0L) - removed);
+        p.edit().remove(key).remove(bonusKey(pkg)).putLong(KEY_TOTAL, total).apply();
+    }
+
+    /** Clears every app's used time for today (including apps since set back to hidden/unlimited). */
+    static void resetAllToday(Context ctx) {
+        SharedPreferences p = prefs(ctx);
+        SharedPreferences.Editor e = p.edit();
+        String usedPrefix = "used:" + today() + ":";
+        String bonusPrefix = "bonus:" + today() + ":";
+        for (String key : p.getAll().keySet()) {
+            if (key.startsWith(usedPrefix) || key.startsWith(bonusPrefix)) {
+                e.remove(key);
+            }
+        }
+        e.putLong(KEY_TOTAL, 0L).apply();
     }
 }

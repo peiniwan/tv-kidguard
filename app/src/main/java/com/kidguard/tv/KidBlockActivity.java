@@ -208,7 +208,7 @@ public final class KidBlockActivity extends Activity {
                 startActivity(new Intent(this, KidGuardSettingsActivity.class));
                 finish();
             }
-        }, "取消", null);
+        }, null, null);
         dialog.setOnDismissListener(d -> {
             pad.reset();
             pad.focus();

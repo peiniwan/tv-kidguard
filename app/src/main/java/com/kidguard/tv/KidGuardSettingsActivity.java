@@ -57,6 +57,7 @@ public final class KidGuardSettingsActivity extends Activity {
     private PinPad gatePad;
     private TextView gateHint;
     private EditText searchBox;
+    private ScrollView scrollView;
 
     private static final int COLOR_BG = Color.parseColor("#0B0B0D");
     private static final int COLOR_ROW = Color.parseColor("#1A1A1F");
@@ -91,8 +92,36 @@ public final class KidGuardSettingsActivity extends Activity {
         refresh();
     }
 
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Re-arm the PIN gate whenever the screen leaves the foreground (HOME, recents, screen
+        // off). Without this, a child opening the app again from the launcher landed straight
+        // back in the still-alive singleTask activity's unlocked settings screen.
+        if (gateView == null || gatePad == null) return;
+        settingsView.setVisibility(View.GONE);
+        gateView.setVisibility(View.VISIBLE);
+        gateHint.setText(gateHintText());
+        gateHint.setTextColor(COLOR_DIM);
+        gatePad.reset();
+        gatePad.focus();
+        if (searchBox != null && searchBox.getText().length() > 0) {
+            searchBox.setText("");
+        }
+        if (scrollView != null) {
+            scrollView.scrollTo(0, 0);
+        }
+    }
+
+    private String gateHintText() {
+        return KidGuard.DEFAULT_PIN.equals(KidGuard.pin(this))
+                ? "请输入 4 位家长密码（出厂默认 1234）"
+                : "请输入 4 位家长密码";
+    }
+
     private View buildUi() {
         ScrollView scroll = new ScrollView(this);
+        scrollView = scroll;
         scroll.setBackgroundColor(COLOR_BG);
 
         LinearLayout root = new LinearLayout(this);
@@ -154,7 +183,7 @@ public final class KidGuardSettingsActivity extends Activity {
         totalRow.setOnClickListener(v -> KidDialog.confirm(this,
                 "今天已看 " + KidGuard.formatDuration(KidGuard.totalUsedSeconds(this)),
                 "把所有应用今天的已用时长清零？\n各应用的每天限额保持不变。", "清零", () -> {
-                    for (String pkg : KidGuard.limitedPackages(this)) KidGuard.resetToday(this, pkg);
+                    KidGuard.resetAllToday(this);
                     refresh();
                     toast("今天的用量已清零");
                 }));
@@ -229,7 +258,7 @@ public final class KidGuardSettingsActivity extends Activity {
         box.addView(title);
 
         gateHint = new TextView(this);
-        gateHint.setText("请输入 4 位家长密码（默认 1234）");
+        gateHint.setText(gateHintText());
         gateHint.setTextColor(COLOR_DIM);
         gateHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         gateHint.setGravity(Gravity.CENTER);

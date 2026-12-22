@@ -46,9 +46,11 @@ final class PinPad {
 
         display = new TextView(ctx);
         display.setTextColor(COLOR_TEXT);
-        display.setTextSize(TypedValue.COMPLEX_UNIT_SP, 30);
+        display.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26);
         display.setGravity(Gravity.CENTER);
-        display.setLetterSpacing(0.4f);
+        // Keep "－ － － －" on one line even inside the narrower block-screen card on a phone;
+        // 30sp with 0.4em tracking wrapped the fourth dot onto a second line at 360dp width.
+        display.setLetterSpacing(0.1f);
         display.setPadding(0, dp(6), 0, dp(14));
         root.addView(display);
         render();

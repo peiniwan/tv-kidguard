@@ -62,7 +62,7 @@ public final class ConfigReceiver extends BroadcastReceiver {
                 // reported result=0, which reads as "done" from adb and is not. Reset everything
                 // instead: that is what anyone typing RESET_TODAY with no package means.
                 if (pkg == null) {
-                    for (String p : KidGuard.limitedPackages(ctx)) KidGuard.resetToday(ctx, p);
+                    KidGuard.resetAllToday(ctx);
                     note = "今天所有用量已清零";
                 } else {
                     KidGuard.resetToday(ctx, pkg);
@@ -70,7 +70,7 @@ public final class ConfigReceiver extends BroadcastReceiver {
                 }
                 break;
             case "RESET_ALL":
-                for (String p : KidGuard.limitedPackages(ctx)) KidGuard.resetToday(ctx, p);
+                KidGuard.resetAllToday(ctx);
                 note = "今天所有用量已清零";
                 break;
             case "START":
