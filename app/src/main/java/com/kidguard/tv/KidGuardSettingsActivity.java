@@ -15,6 +15,7 @@ import android.text.InputType;
 import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
@@ -58,6 +59,9 @@ public final class KidGuardSettingsActivity extends Activity {
     private TextView gateHint;
     private EditText searchBox;
     private ScrollView scrollView;
+    private TextView pinRow;
+    /** App whose row should get focus after the dialog closes and the list is rebuilt (TV D-pad). */
+    private String pendingFocusPkg;
 
     private static final int COLOR_BG = Color.parseColor("#0B0B0D");
     private static final int COLOR_ROW = Color.parseColor("#1A1A1F");
@@ -111,6 +115,42 @@ public final class KidGuardSettingsActivity extends Activity {
         if (scrollView != null) {
             scrollView.scrollTo(0, 0);
         }
+    }
+
+    /**
+     * D-pad exits the search field before the EditText sees the key: an EditText keeps DPAD_UP/DOWN
+     * for its cursor, so on a TV remote focus got stuck in the search box. Handling it at the
+     * window callback is reliable even when the view-level key listener is skipped.
+     */
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (event.getAction() == KeyEvent.ACTION_DOWN && searchBox != null && searchBox.hasFocus()
+                && gateView != null && gateView.getVisibility() != View.VISIBLE) {
+            int kc = event.getKeyCode();
+            if (kc == KeyEvent.KEYCODE_DPAD_DOWN) {
+                if (appList != null && appList.getChildCount() > 0) {
+                    appList.getChildAt(0).requestFocus();
+                    return true;
+                }
+            } else if (kc == KeyEvent.KEYCODE_DPAD_UP) {
+                if (pinRow != null) {
+                    pinRow.requestFocus();
+                    return true;
+                }
+            }
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        // A remote with number keys can enter the PIN straight on the gate too.
+        if (gateView != null && gateView.getVisibility() == View.VISIBLE && gatePad != null
+                && keyCode >= KeyEvent.KEYCODE_0 && keyCode <= KeyEvent.KEYCODE_9) {
+            gatePad.type(String.valueOf((char) ('0' + (keyCode - KeyEvent.KEYCODE_0))));
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
     }
 
     private String gateHintText() {
@@ -188,7 +228,7 @@ public final class KidGuardSettingsActivity extends Activity {
                     toast("今天的用量已清零");
                 }));
 
-        TextView pinRow = addRow(root, "修改家长密码（当前 4 位）");
+        pinRow = addRow(root, "修改家长密码（当前 4 位）");
         pinRow.setOnClickListener(v -> changePin());
 
         TextView head = new TextView(this);
@@ -344,11 +384,23 @@ public final class KidGuardSettingsActivity extends Activity {
             empty.setPadding(dp(4), dp(10), dp(4), dp(10));
             appList.addView(empty);
         }
-        View first = appList.getChildAt(0);
+        boolean forceFocus = pendingFocusPkg != null;
+        View target = null;
+        if (forceFocus) {
+            for (int i = 0; i < appList.getChildCount(); i++) {
+                View child = appList.getChildAt(i);
+                if (pendingFocusPkg.equals(child.getTag())) {
+                    target = child;
+                    break;
+                }
+            }
+            pendingFocusPkg = null;
+        }
+        if (target == null) target = appList.getChildAt(0);
         boolean typing = searchBox != null && searchBox.hasFocus();
-        if (shown > 0 && first != null && !typing
+        if (shown > 0 && target != null && (forceFocus || !typing)
                 && (gateView == null || gateView.getVisibility() != View.VISIBLE)) {
-            first.requestFocus();
+            target.requestFocus();
         }
     }
 
@@ -364,6 +416,7 @@ public final class KidGuardSettingsActivity extends Activity {
             status = "已用 " + KidGuard.formatDuration(used) + "    不限";
         }
         TextView row = addRow(appList, label + "\n" + status);
+        row.setTag(pkg);
         row.setTextColor(limit > 0 ? COLOR_TEXT : COLOR_DIM);
         row.setOnClickListener(v -> pickLimit(pkg, label));
         return row;
@@ -382,9 +435,11 @@ public final class KidGuardSettingsActivity extends Activity {
                 KidGuard.setEnabled(this, true);
             }
             KidGuardService.start(this);
+            pendingFocusPkg = pkg;
             refresh();
         }, "清零已用", () -> {
             KidGuard.resetToday(this, pkg);
+            pendingFocusPkg = pkg;
             refresh();
             toast(label + " 今天的已用时长已清零（限额不变）");
         });

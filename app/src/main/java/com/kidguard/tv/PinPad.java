@@ -114,6 +114,11 @@ final class PinPad {
         });
     }
 
+    /** Types one digit exactly as if its on-screen key was clicked (for TV remote number keys). */
+    void type(String digit) {
+        press(digit);
+    }
+
     private void press(String label) {
         if ("←".equals(label)) {
             if (typed.length() > 0) typed.setLength(typed.length() - 1);

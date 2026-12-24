@@ -91,17 +91,11 @@ public final class KidBlockActivity extends Activity {
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-        // Remotes that carry digits can type straight into the pad.
+        // Remotes that carry digits type straight into the pad. (The old code clicked whichever
+        // key happened to be focused, so pressing 1-4 just typed the focused digit over and over.)
         if (keyCode >= KeyEvent.KEYCODE_0 && keyCode <= KeyEvent.KEYCODE_9) {
-            View focused = getCurrentFocus();
-            if (focused instanceof TextView) {
-                TextView key = (TextView) focused;
-                for (String label : new String[]{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"}) {
-                    if (label.contentEquals(key.getText())) {
-                        key.performClick();
-                        return true;
-                    }
-                }
+            if (pad != null) {
+                pad.type(String.valueOf((char) ('0' + (keyCode - KeyEvent.KEYCODE_0))));
             }
             return true;
         }
