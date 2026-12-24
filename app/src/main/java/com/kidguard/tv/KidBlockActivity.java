@@ -113,7 +113,9 @@ public final class KidBlockActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER);
         root.setBackgroundColor(COLOR_BG);
-        root.setPadding(dp(48), dp(24), dp(48), dp(24));
+        // Tight side padding: the 3-column keypad (3 x (72dp + 12dp margins) = 252dp) otherwise
+        // overflowed the card on a 360dp-wide phone and the outer keys 1/3 were clipped.
+        root.setPadding(dp(16), dp(24), dp(16), dp(24));
 
         TextView title = new TextView(this);
         title.setText("今天看够啦");
@@ -137,7 +139,7 @@ public final class KidBlockActivity extends Activity {
         cardBg.setColor(COLOR_CARD);
         cardBg.setCornerRadius(dp(20));
         card.setBackground(cardBg);
-        card.setPadding(dp(28), dp(16), dp(28), dp(16));
+        card.setPadding(dp(12), dp(16), dp(12), dp(16));
 
         TextView hint = new TextView(this);
         hint.setText("输入 4 位家长密码，可再获得 " + KidGuard.BONUS_MINUTES + " 分钟");
