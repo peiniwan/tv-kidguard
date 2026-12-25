@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- No policies. Activation only makes the guard harder to uninstall; it never locks the screen,
-         changes the password, or wipes anything. -->
-    <uses-policies />
-</device-admin>
