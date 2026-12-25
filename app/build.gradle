@@ -19,15 +19,16 @@ if (keystorePropsFile.exists()) {
 
 android {
     namespace 'com.kidguard.tv'
-    compileSdk 34
+    compileSdk 36
+    buildToolsVersion '36.0.0'
 
     defaultConfig {
         applicationId 'com.kidguard.tv'
         // Runs on Android 6.0+ (API 23), TV or phone. Pure framework APIs: no AndroidX, no native code.
         minSdk 23
-        targetSdk 34
-        versionCode 13
-        versionName '1.12'
+        targetSdk 36
+        versionCode 14
+        versionName '1.13'
     }
 
     signingConfigs {
@@ -38,6 +39,21 @@ android {
                 keyAlias keystoreProps['keyAlias']
                 keyPassword keystoreProps['keyPassword']
             }
+        }
+    }
+
+
+    // Two builds from one codebase:
+    //   play     - upload to Google Play: no accessibility service, no notification-listener service
+    //              and no device-admin receiver (those exist only to outlive TV firmware cleanups).
+    //   sideload - the original full build for Xiaomi TV / adb side-loading: keeps all of the above.
+    flavorDimensions 'dist'
+    productFlavors {
+        play {
+            dimension 'dist'
+        }
+        sideload {
+            dimension 'dist'
         }
     }
 

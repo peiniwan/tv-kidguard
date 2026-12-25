@@ -36,6 +36,8 @@ NLS_COMPONENT = PKG + "/" + PKG + ".KidGuardListenerService"
 
 APK_CANDIDATES = [
     os.path.join(ROOT, "kidguard.apk"),
+    os.path.join(ROOT, "app", "build", "outputs", "apk", "sideload", "release", "app-sideload-release.apk"),
+    os.path.join(ROOT, "app", "build", "outputs", "apk", "play", "release", "app-play-release.apk"),
     os.path.join(ROOT, "app", "build", "outputs", "apk", "release", "app-release.apk"),
     os.path.join(ROOT, "app", "build", "outputs", "apk", "debug", "app-debug.apk"),
 ]
@@ -175,10 +177,18 @@ def find_apk(explicit):
             return os.path.abspath(explicit)
         out("[FAIL] APK not found: " + explicit)
         return None
+    # Release APKs dropped next to this tools/ folder come first (newest 1.x, never the -play build:
+    # the adb script's autostart role needs the sideload flavor).
+    try:
+        for name in sorted(os.listdir(ROOT), reverse=True):
+            if name.startswith("kidguard-") and name.endswith(".apk") and "play" not in name:
+                return os.path.join(ROOT, name)
+    except OSError:
+        pass
     for path in APK_CANDIDATES:
         if os.path.isfile(path):
             return path
-    out("[FAIL] no APK found. Build one first:  ./gradlew assembleRelease")
+    out("[FAIL] no APK found. Build one first:  ./gradlew :app:assembleSideloadRelease")
     out("       (or put kidguard.apk next to this tools/ folder)")
     return None
 

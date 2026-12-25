@@ -10,7 +10,6 @@
          "Usage access" screen. Without it the guard cannot count anything. -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
-    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- "Display over other apps". On Android 10+ holding this is what lets the guard open the
          block screen while a full-screen video app is in front. -->
@@ -93,32 +92,9 @@
             android:name=".WatchdogReceiver"
             android:exported="false" />
 
-        <!-- Two extra autostart paths for firmwares that withhold BOOT_COMPLETED from ordinary
-             third-party apps (some TV boxes do). Services that hold a system role are bound by
-             system_server after boot, and that bind starts the process. Both are off unless enabled
-             with tools/kidguard_adb.py autostart; neither reads anything. -->
-        <service
-            android:name=".KidGuardA11yService"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service" />
-        </service>
-
-        <service
-            android:name=".KidGuardListenerService"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
+        <!-- Play builds end here. The sideload flavor manifest merges in the optional
+             accessibility / notification-listener autostart services and the device-admin
+             receiver; none of them are declared in Play builds. -->
 
         <!-- adb shortcut for setting limits. WRITE_SECURE_SETTINGS is held by the adb shell, not by apps. -->
         <receiver
@@ -130,17 +106,5 @@
             </intent-filter>
         </receiver>
 
-        <!-- Optional device-admin hardening. Not activated by the install script. -->
-        <receiver
-            android:name=".AdminReceiver"
-            android:exported="true"
-            android:permission="android.permission.BIND_DEVICE_ADMIN">
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/device_admin" />
-        </receiver>
     </application>
 </manifest>

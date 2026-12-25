@@ -166,7 +166,7 @@ public final class KidGuardSettingsActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(40), dp(24), dp(40), dp(32));
+        InsetsHelper.applyWithPadding(root, dp(40), dp(24), dp(40), dp(32));
         scroll.addView(root);
 
         TextView title = new TextView(this);
@@ -287,6 +287,7 @@ public final class KidGuardSettingsActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER);
         box.setBackgroundColor(COLOR_BG);
+        InsetsHelper.applyWithPadding(box, 0, 0, 0, 0);
 
         TextView title = new TextView(this);
         title.setText(R.string.gate_title);

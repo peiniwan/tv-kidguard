@@ -17,3 +17,4 @@ config.ini
 
 # Built APKs (attach them to a GitHub Release instead)
 *.apk
+*.aab

@@ -109,7 +109,8 @@ public final class KidBlockActivity extends Activity {
         root.setBackgroundColor(COLOR_BG);
         // Tight side padding: the 3-column keypad (3 x (72dp + 12dp margins) = 252dp) otherwise
         // overflowed the card on a 360dp-wide phone and the outer keys 1/3 were clipped.
-        root.setPadding(dp(16), dp(24), dp(16), dp(24));
+        // InsetsHelper also keeps the card clear of Android 15+ edge-to-edge system bars.
+        InsetsHelper.applyWithPadding(root, dp(16), dp(24), dp(16), dp(24));
 
         TextView title = new TextView(this);
         title.setText(R.string.block_title);
