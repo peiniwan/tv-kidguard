@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ペアレンタルコントロール</string>
+
+    <string name="notif_channel_name">ペアレンタルコントロール</string>
+    <string name="notif_channel_desc">見守りサービスの状態</string>
+    <string name="notif_title_guard">ペアレンタルコントロール作動中</string>
+    <string name="notif_title_need_usage">ペアレンタルコントロール：使用状況へのアクセスが必要です</string>
+    <string name="notif_text_guard">アプリごとに1日の視聴時間を制限</string>
+    <string name="notif_text_need_usage">タップして許可方法を確認</string>
+
+    <string name="duration_minutes">%1$d 分</string>
+    <string name="duration_hours_minutes">%1$d 時間 %2$d 分</string>
+
+    <string name="cancel">キャンセル</string>
+    <string name="save">保存</string>
+    <string name="got_it">了解</string>
+    <string name="clear">クリア</string>
+
+    <string name="gate_title">保護者設定</string>
+    <string name="gate_hint_default">4桁の保護者PINを入力（初期値 1234）</string>
+    <string name="gate_hint_custom">4桁の保護者PINを入力</string>
+    <string name="gate_wrong">PINが違います。もう一度入力してください</string>
+
+    <string name="settings_title">ペアレンタルコントロール</string>
+    <string name="settings_subtitle">アプリごとに1日の視聴時間を設定。時間になるとロックします\nリモコンでもタッチでも操作可能</string>
+    <string name="toast_service_restarted">見守りサービスを再起動しました</string>
+    <string name="usage_dialog_title">「使用状況へのアクセス」画面が見つかりません</string>
+    <string name="usage_dialog_body">PCでadbから一度実行してください：\n\nadb shell appops set %1$s GET_USAGE_STATS allow\n\nまたは 設定 → アプリ → 特別なアプリアクセス → 使用状況へのアクセス → このアプリ の順に開きます。\ntools/kidguard_adb.py でも自動的に許可できます。</string>
+    <string name="total_confirm_title">今日の視聴時間：%1$s</string>
+    <string name="total_confirm_msg">すべてのアプリの今日の使用時間をクリアしますか？\n各アプリの1日の制限は変わりません。</string>
+    <string name="toast_total_cleared">今日の使用時間をクリアしました</string>
+    <string name="pin_row">保護者PINを変更（4桁）</string>
+    <string name="section_head">アプリごとの1日の上限</string>
+    <string name="list_note">ホーム（ランチャー）は端末全体がロックされないよう対象外です。0 = 制限なし。</string>
+    <string name="search_hint">アプリを検索：名前またはパッケージ名</string>
+
+    <string name="switch_on">● オン</string>
+    <string name="switch_off">○ オフ</string>
+    <string name="switch_label">ペアレンタルコントロール</string>
+    <string name="switch_desc_on">上限を設定したアプリは時間になるとロック</string>
+    <string name="switch_desc_off">どのアプリも制限せず、使用時間もカウントしません</string>
+    <string name="switch_row">%1$s    %2$s\n%3$s</string>
+
+    <string name="service_running">● 見守りサービス稼働中</string>
+    <string name="service_stopped">○ 見守りサービス停止中</string>
+    <string name="service_desc">タップして再起動（自動起動は設定済み）</string>
+    <string name="service_row">%1$s\n%2$s</string>
+
+    <string name="usage_granted">● 使用状況へのアクセス許可済み</string>
+    <string name="usage_denied">○ 未許可：カウントもブロックもできません</string>
+    <string name="usage_desc">タップしてシステム設定を開く。項目がない場合はPCからadbで許可</string>
+
+    <string name="overlay_granted">● 重ねて表示する権限あり</string>
+    <string name="overlay_denied">○ 重ねて表示の権限なし：時間になってもブロック画面が出ない場合があります</string>
+    <string name="overlay_desc">タップして「他のアプリの上に重ねて表示」を許可（Android 10以降で必要）</string>
+
+    <string name="background_row">自動起動 / バッテリー設定\nタップしてアプリ情報を開き、自動起動とバッテリーの制限なしを許可（機種により必要）</string>
+    <string name="total_row">今日の合計視聴時間：%1$s\n今日の使用時間をすべてクリア（各アプリの上限はそのまま）</string>
+    <string name="empty_no_apps">設定できるアプリがありません</string>
+    <string name="empty_no_match">「%1$s」に一致するアプリがありません</string>
+
+    <string name="status_used_over">使用 %1$s / %2$d 分</string>
+    <string name="status_locked_suffix">   ロック中</string>
+    <string name="status_used_unlimited">使用 %1$s    制限なし</string>
+
+    <string name="limit_unlimited">制限なし</string>
+    <string name="limit_minutes_per_day">%1$d 分 / 日</string>
+    <string name="limit_current_suffix">  （現在）</string>
+    <string name="clear_used">使用時間をクリア</string>
+    <string name="toast_used_cleared">%1$s の今日の使用時間をクリアしました（上限はそのまま）</string>
+
+    <string name="change_pin_title">保護者PINを変更</string>
+    <string name="change_pin_hint">新しい4桁の数字を入力</string>
+    <string name="toast_pin_4_digits">4桁の数字にしてください</string>
+    <string name="toast_pin_updated">PINを変更しました</string>
+    <string name="toast_find_app_settings">設定 → アプリ からこのアプリを探してください</string>
+
+    <string name="block_title">今日はもう見られません</string>
+    <string name="block_hint">4桁の保護者PINを入力すると %1$d 分追加できます</string>
+    <string name="block_desc">「%1$s」は今日すでに %2$s 視聴しました。\nこの分の時間は終わりました。また明日。</string>
+    <string name="block_wrong">PINが違います。もう一度入力してください。</string>
+    <string name="block_menu_title">保護者メニュー</string>
+    <string name="block_bonus">%1$d 分追加</string>
+    <string name="block_reset">今日をリセット（使用時間をクリアし、もう一度上限分を付与）</string>
+    <string name="block_settings">保護者設定を開く（アプリごとの時間を変更）</string>
+</resources>

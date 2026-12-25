@@ -152,7 +152,7 @@ final class KidDialog {
         final Dialog[] box = new Dialog[1];
         TextView ok;
         if (withCancel) {
-            addButton(bar, makeButton(a, "取消", COLOR_DIM), null, box);
+            addButton(bar, makeButton(a, a.getString(R.string.cancel), COLOR_DIM), null, box);
         }
         ok = addButton(bar, makeButton(a, positive, COLOR_ON), onPositive, box);
         root.addView(bar);
@@ -218,7 +218,7 @@ final class KidDialog {
         if (neutralLabel != null) {
             addButton(bar, makeButton(a, neutralLabel, COLOR_ON), onNeutral, box);
         }
-        addButton(bar, makeButton(a, "取消", COLOR_DIM), null, box);
+        addButton(bar, makeButton(a, a.getString(R.string.cancel), COLOR_DIM), null, box);
         root.addView(scroll);
         root.addView(bar);
 
@@ -264,8 +264,8 @@ final class KidDialog {
         });
 
         LinearLayout bar = buttonBar(a);
-        addButton(bar, makeButton(a, "取消", COLOR_DIM), null, box);
-        addButton(bar, makeButton(a, "保存", COLOR_ON), submit, box);
+        addButton(bar, makeButton(a, a.getString(R.string.cancel), COLOR_DIM), null, box);
+        addButton(bar, makeButton(a, a.getString(R.string.save), COLOR_ON), submit, box);
         root.addView(bar);
 
         box[0] = present(a, root);

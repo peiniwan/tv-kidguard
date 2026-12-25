@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">家長控制</string>
+
+    <string name="notif_channel_name">家長控制</string>
+    <string name="notif_channel_desc">守護服務狀態</string>
+    <string name="notif_title_guard">家長控制守護中</string>
+    <string name="notif_title_need_usage">家長控制：需要開啟使用情況存取</string>
+    <string name="notif_text_guard">依應用程式限制每日觀看時間</string>
+    <string name="notif_text_need_usage">點這裡查看授權方法</string>
+
+    <string name="duration_minutes">%1$d 分鐘</string>
+    <string name="duration_hours_minutes">%1$d 小時 %2$d 分鐘</string>
+
+    <string name="cancel">取消</string>
+    <string name="save">儲存</string>
+    <string name="got_it">知道了</string>
+    <string name="clear">歸零</string>
+
+    <string name="gate_title">家長設定</string>
+    <string name="gate_hint_default">請輸入 4 位家長密碼（預設 1234）</string>
+    <string name="gate_hint_custom">請輸入 4 位家長密碼</string>
+    <string name="gate_wrong">密碼不對，再試一次</string>
+
+    <string name="settings_title">家長控制</string>
+    <string name="settings_subtitle">為每個應用程式設定每天能看多久，到時就鎖住\n遙控器 / 手指都能操作</string>
+    <string name="toast_service_restarted">守護服務已重新啟動</string>
+    <string name="usage_dialog_title">找不到「使用情況存取」</string>
+    <string name="usage_dialog_body">用電腦透過 adb 執行一次：\n\nadb shell appops set %1$s GET_USAGE_STATS allow\n\n或在系統設定裡依序開啟：\n設定 → 應用程式 → 特殊應用程式存取 → 使用情況存取 → 本應用程式。\n儲存庫裡的 tools/kidguard_adb.py 也會自動授權。</string>
+    <string name="total_confirm_title">今天已看 %1$s</string>
+    <string name="total_confirm_msg">將所有應用程式今天的已用時長歸零？\n各應用程式的每日限額保持不變。</string>
+    <string name="toast_total_cleared">今天的用量已歸零</string>
+    <string name="pin_row">修改家長密碼（目前 4 位）</string>
+    <string name="section_head">每個應用程式能看多久</string>
+    <string name="list_note">桌面（啟動器）不列入，避免把整台裝置鎖住。0 = 不限時長。</string>
+    <string name="search_hint">搜尋應用程式：名稱或套件名稱</string>
+
+    <string name="switch_on">● 已開啟</string>
+    <string name="switch_off">○ 已關閉</string>
+    <string name="switch_label">家長控制</string>
+    <string name="switch_desc_on">設了時長的應用程式到時會鎖住</string>
+    <string name="switch_desc_off">不限制任何應用程式，用量也不計入</string>
+    <string name="switch_row">%1$s    %2$s\n%3$s</string>
+
+    <string name="service_running">● 守護服務執行中</string>
+    <string name="service_stopped">○ 守護服務未執行</string>
+    <string name="service_desc">點這裡重新啟動（開機自啟已設定）</string>
+    <string name="service_row">%1$s\n%2$s</string>
+
+    <string name="usage_granted">● 使用情況存取已授權</string>
+    <string name="usage_denied">○ 未授權：無法計時，也不會攔截</string>
+    <string name="usage_desc">點這裡開啟系統設定；沒有入口時用電腦執行 adb 授權</string>
+
+    <string name="overlay_granted">● 懸浮視窗權限已授權</string>
+    <string name="overlay_denied">○ 懸浮視窗權限未授權：到時可能彈不出攔截頁</string>
+    <string name="overlay_desc">點這裡開啟「顯示在其他應用程式上層」（Android 10+ 需要）</string>
+
+    <string name="background_row">系統自啟動 / 省電設定\n點這裡開啟應用程式詳情，允許自啟動、電池不限制（部分機型需要）</string>
+    <string name="total_row">今天總共看了 %1$s\n歸零今天所有已用時長（各應用程式限額不變）</string>
+    <string name="empty_no_apps">沒有可設定的應用程式</string>
+    <string name="empty_no_match">沒有符合「%1$s」的應用程式</string>
+
+    <string name="status_used_over">已用 %1$s / %2$d 分鐘</string>
+    <string name="status_locked_suffix">   已鎖</string>
+    <string name="status_used_unlimited">已用 %1$s    不限</string>
+
+    <string name="limit_unlimited">不限時長</string>
+    <string name="limit_minutes_per_day">%1$d 分鐘 / 天</string>
+    <string name="limit_current_suffix">  （目前）</string>
+    <string name="clear_used">清除已用</string>
+    <string name="toast_used_cleared">%1$s 今天的已用時長已歸零（限額不變）</string>
+
+    <string name="change_pin_title">修改家長密碼</string>
+    <string name="change_pin_hint">輸入新的 4 位數字</string>
+    <string name="toast_pin_4_digits">必須是 4 位數字</string>
+    <string name="toast_pin_updated">密碼已更新</string>
+    <string name="toast_find_app_settings">請到系統設定 → 應用程式裡找到本應用程式</string>
+
+    <string name="block_title">今天看夠了</string>
+    <string name="block_hint">輸入 4 位家長密碼，可再獲得 %1$d 分鐘</string>
+    <string name="block_desc">「%1$s」今天已經看了 %2$s\n這份額度用完了，明天再來。</string>
+    <string name="block_wrong">密碼不對，再試一次。</string>
+    <string name="block_menu_title">家長操作</string>
+    <string name="block_bonus">再給 %1$d 分鐘</string>
+    <string name="block_reset">重設今天（已用歸零，再給一份完整時長）</string>
+    <string name="block_settings">進入家長設定（改各個應用程式的時長）</string>
+</resources>

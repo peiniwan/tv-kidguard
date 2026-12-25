@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">자녀 보호</string>
+
+    <string name="notif_channel_name">자녀 보호</string>
+    <string name="notif_channel_desc">보호 서비스 상태</string>
+    <string name="notif_title_guard">자녀 보호 작동 중</string>
+    <string name="notif_title_need_usage">자녀 보호: 사용 정보 접근 권한 필요</string>
+    <string name="notif_text_guard">앱별 일일 시청 시간 제한</string>
+    <string name="notif_text_need_usage">탭하여 권한 부여 방법 보기</string>
+
+    <string name="duration_minutes">%1$d분</string>
+    <string name="duration_hours_minutes">%1$d시간 %2$d분</string>
+
+    <string name="cancel">취소</string>
+    <string name="save">저장</string>
+    <string name="got_it">확인</string>
+    <string name="clear">초기화</string>
+
+    <string name="gate_title">부모 설정</string>
+    <string name="gate_hint_default">4자리 부모 PIN 입력 (기본값 1234)</string>
+    <string name="gate_hint_custom">4자리 부모 PIN 입력</string>
+    <string name="gate_wrong">PIN이 틀렸습니다. 다시 시도하세요</string>
+
+    <string name="settings_title">자녀 보호</string>
+    <string name="settings_subtitle">앱마다 하루 시청 시간을 설정하세요. 시간이 되면 잠깁니다\n리모컨과 터치 모두 지원</string>
+    <string name="toast_service_restarted">보호 서비스를 다시 시작했습니다</string>
+    <string name="usage_dialog_title">“사용 정보 접근” 화면을 찾을 수 없습니다</string>
+    <string name="usage_dialog_body">컴퓨터에서 adb로 한 번 실행하세요:\n\nadb shell appops set %1$s GET_USAGE_STATS allow\n\n또는 설정 → 앱 → 특수 앱 액세스 → 사용 정보 접근 → 이 앱 순서로 엽니다.\ntools/kidguard_adb.py 스크립트도 자동으로 허용합니다.</string>
+    <string name="total_confirm_title">오늘 시청 시간 %1$s</string>
+    <string name="total_confirm_msg">모든 앱의 오늘 사용 시간을 초기화할까요?\n앱별 일일 제한은 그대로 유지됩니다.</string>
+    <string name="toast_total_cleared">오늘 사용 시간을 초기화했습니다</string>
+    <string name="pin_row">부모 PIN 변경 (4자리)</string>
+    <string name="section_head">앱별 일일 제한</string>
+    <string name="list_note">홈(런처)은 기기 전체가 잠기지 않도록 제외됩니다. 0 = 제한 없음.</string>
+    <string name="search_hint">앱 검색: 이름 또는 패키지명</string>
+
+    <string name="switch_on">● 켜짐</string>
+    <string name="switch_off">○ 꺼짐</string>
+    <string name="switch_label">자녀 보호</string>
+    <string name="switch_desc_on">제한을 설정한 앱은 시간이 되면 잠깁니다</string>
+    <string name="switch_desc_off">어떤 앱도 제한하지 않으며 사용 시간도 계산하지 않습니다</string>
+    <string name="switch_row">%1$s    %2$s\n%3$s</string>
+
+    <string name="service_running">● 보호 서비스 실행 중</string>
+    <string name="service_stopped">○ 보호 서비스 중지됨</string>
+    <string name="service_desc">탭하여 다시 시작 (자동 시작 설정됨)</string>
+    <string name="service_row">%1$s\n%2$s</string>
+
+    <string name="usage_granted">● 사용 정보 접근 권한 허용됨</string>
+    <string name="usage_denied">○ 권한 없음: 시간 계산과 차단 불가</string>
+    <string name="usage_desc">탭하여 시스템 설정 열기; 항목이 없으면 컴퓨터에서 adb로 허용</string>
+
+    <string name="overlay_granted">● 다른 앱 위에 표시 권한 허용됨</string>
+    <string name="overlay_denied">○ 다른 앱 위에 표시 권한 없음: 차단 화면이 안 뜰 수 있음</string>
+    <string name="overlay_desc">탭하여 “다른 앱 위에 표시” 허용 (Android 10+ 필요)</string>
+
+    <string name="background_row">자동 시작 / 배터리 설정\n탭하여 앱 정보를 열고 자동 시작과 배터리 제한 없음을 허용하세요 (일부 기기 필요)</string>
+    <string name="total_row">오늘 총 시청 시간 %1$s\n오늘 사용 시간 모두 초기화 (앱별 제한은 그대로)</string>
+    <string name="empty_no_apps">설정할 앱이 없습니다</string>
+    <string name="empty_no_match">“%1$s”과(와) 일치하는 앱이 없습니다</string>
+
+    <string name="status_used_over">사용 %1$s / %2$d분</string>
+    <string name="status_locked_suffix">   잠김</string>
+    <string name="status_used_unlimited">사용 %1$s    제한 없음</string>
+
+    <string name="limit_unlimited">제한 없음</string>
+    <string name="limit_minutes_per_day">하루 %1$d분</string>
+    <string name="limit_current_suffix">  (현재)</string>
+    <string name="clear_used">사용 시간 초기화</string>
+    <string name="toast_used_cleared">%1$s 오늘 사용 시간을 초기화했습니다 (제한 유지)</string>
+
+    <string name="change_pin_title">부모 PIN 변경</string>
+    <string name="change_pin_hint">새 4자리 숫자 입력</string>
+    <string name="toast_pin_4_digits">4자리 숫자여야 합니다</string>
+    <string name="toast_pin_updated">PIN이 변경되었습니다</string>
+    <string name="toast_find_app_settings">설정 → 앱에서 이 앱을 찾으세요</string>
+
+    <string name="block_title">오늘은 그만 볼 시간이에요</string>
+    <string name="block_hint">4자리 부모 PIN을 입력하면 %1$d분 더 볼 수 있습니다</string>
+    <string name="block_desc">“%1$s”을(를) 오늘 %2$s 시청했습니다.\n오늘 분량을 다 썼어요. 내일 다시 오세요.</string>
+    <string name="block_wrong">PIN이 틀렸습니다. 다시 시도하세요.</string>
+    <string name="block_menu_title">부모 작업</string>
+    <string name="block_bonus">%1$d분 더 주기</string>
+    <string name="block_reset">오늘 초기화 (사용 시간 지우고 전체 시간 다시 부여)</string>
+    <string name="block_settings">부모 설정 열기 (앱별 시간 변경)</string>
+</resources>

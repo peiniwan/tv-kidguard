@@ -38,7 +38,7 @@ public final class ConfigReceiver extends BroadcastReceiver {
                 int minutes = intent.getIntExtra("minutes", -1);
                 if (minutes < 0) { Log.w(TAG, "SET_LIMIT needs --ei minutes"); return; }
                 KidGuard.setLimitMinutes(ctx, pkg, minutes);
-                note = pkg + " -> " + (minutes == 0 ? "不限" : minutes + " 分钟/天");
+                note = pkg + " -> " + (minutes == 0 ? "unlimited" : minutes + " min/day");
                 if (minutes > 0 && !KidGuard.enabled(ctx)) KidGuard.setEnabled(ctx, true);
                 break;
             }
@@ -46,16 +46,16 @@ public final class ConfigReceiver extends BroadcastReceiver {
                 String pin = intent.getStringExtra("pin");
                 if (pin == null || pin.length() != 4) { Log.w(TAG, "SET_PIN needs a 4-digit --es pin"); return; }
                 KidGuard.setPin(ctx, pin);
-                note = "密码已更新";
+                note = "PIN updated";
                 break;
             }
             case "ENABLE":
                 KidGuard.setEnabled(ctx, true);
-                note = "家长控制已开启";
+                note = "guard enabled";
                 break;
             case "DISABLE":
                 KidGuard.setEnabled(ctx, false);
-                note = "家长控制已关闭";
+                note = "guard disabled";
                 break;
             case "RESET_TODAY":
                 // Without a package name this used to return silently while the broadcast still
@@ -63,19 +63,19 @@ public final class ConfigReceiver extends BroadcastReceiver {
                 // instead: that is what anyone typing RESET_TODAY with no package means.
                 if (pkg == null) {
                     KidGuard.resetAllToday(ctx);
-                    note = "今天所有用量已清零";
+                    note = "all usage today cleared";
                 } else {
                     KidGuard.resetToday(ctx, pkg);
-                    note = pkg + " 今天的用量已清零";
+                    note = pkg + " usage today cleared";
                 }
                 break;
             case "RESET_ALL":
                 KidGuard.resetAllToday(ctx);
-                note = "今天所有用量已清零";
+                note = "all usage today cleared";
                 break;
             case "START":
                 KidGuardService.start(ctx);
-                note = "守护服务已启动";
+                note = "guard service started";
                 break;
             default:
                 Log.w(TAG, "unknown op " + op);

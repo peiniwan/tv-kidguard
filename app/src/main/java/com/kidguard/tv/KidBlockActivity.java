@@ -112,7 +112,7 @@ public final class KidBlockActivity extends Activity {
         root.setPadding(dp(16), dp(24), dp(16), dp(24));
 
         TextView title = new TextView(this);
-        title.setText("今天看够啦");
+        title.setText(R.string.block_title);
         title.setTextColor(COLOR_TEXT);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 38);
         title.setGravity(Gravity.CENTER);
@@ -136,7 +136,7 @@ public final class KidBlockActivity extends Activity {
         card.setPadding(dp(12), dp(16), dp(12), dp(16));
 
         TextView hint = new TextView(this);
-        hint.setText("输入 4 位家长密码，可再获得 " + KidGuard.BONUS_MINUTES + " 分钟");
+        hint.setText(getString(R.string.block_hint, KidGuard.BONUS_MINUTES));
         hint.setTextColor(COLOR_DIM);
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         hint.setGravity(Gravity.CENTER);
@@ -163,7 +163,7 @@ public final class KidBlockActivity extends Activity {
             // Uninstalled or hidden: the package name still says which app ran out.
         }
         long used = KidGuard.usedSeconds(this, pkg);
-        return "「" + name + "」今天已经看了 " + KidGuard.formatDuration(used) + "\n这块份额用完了，明天再来。";
+        return getString(R.string.block_desc, name, KidGuard.formatDuration(this, used));
     }
 
     private void checkPin(String attempt) {
@@ -173,7 +173,7 @@ public final class KidBlockActivity extends Activity {
         }
         pad.reset();
         pad.focus();
-        message.setText("密码不对，再试一次。");
+        message.setText(R.string.block_wrong);
         message.setTextColor(COLOR_BAD);
         message.postDelayed(() -> {
             if (isFinishing()) return;
@@ -188,10 +188,10 @@ public final class KidBlockActivity extends Activity {
      * or go straight to the settings to set another app's allowance.
      */
     private void offerParentChoices() {
-        Dialog dialog = KidDialog.choose(this, "家长操作", new String[]{
-                "再给 " + KidGuard.BONUS_MINUTES + " 分钟",
-                "重置今天（已用清零，再给一份完整时长）",
-                "进入家长设置（改各个应用的时长）"
+        Dialog dialog = KidDialog.choose(this, getString(R.string.block_menu_title), new String[]{
+                getString(R.string.block_bonus, KidGuard.BONUS_MINUTES),
+                getString(R.string.block_reset),
+                getString(R.string.block_settings)
         }, which -> {
             if (which == 0) {
                 KidGuard.addBonus(this, pkg, KidGuard.BONUS_MINUTES * 60L);

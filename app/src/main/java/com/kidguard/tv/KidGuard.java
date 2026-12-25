@@ -162,11 +162,11 @@ public final class KidGuard {
         return prefs(ctx).getLong(KEY_TOTAL, 0L);
     }
 
-    /** "1 小时 20 分钟" style, for the block screen and the settings rows. */
-    static String formatDuration(long seconds) {
+    /** Localized duration such as "1 h 20 min", for the block screen and the settings rows. */
+    static String formatDuration(Context ctx, long seconds) {
         long m = Math.max(0L, seconds) / 60L;
-        if (m < 60) return m + " 分钟";
-        return (m / 60) + " 小时 " + (m % 60) + " 分钟";
+        if (m < 60) return ctx.getString(R.string.duration_minutes, m);
+        return ctx.getString(R.string.duration_hours_minutes, m / 60, m % 60);
     }
 
     /** Wipes today's counters for one app, and keeps the day total in step with it. */

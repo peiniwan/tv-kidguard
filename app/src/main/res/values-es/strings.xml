@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Control parental</string>
+
+    <string name="notif_channel_name">Control parental</string>
+    <string name="notif_channel_desc">Estado del servicio de protección</string>
+    <string name="notif_title_guard">Protección parental activa</string>
+    <string name="notif_title_need_usage">Control parental: se necesita acceso al uso</string>
+    <string name="notif_text_guard">Límites diarios de tiempo por app</string>
+    <string name="notif_text_need_usage">Toca para ver cómo conceder acceso</string>
+
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+
+    <string name="cancel">Cancelar</string>
+    <string name="save">Guardar</string>
+    <string name="got_it">Entendido</string>
+    <string name="clear">Poner a cero</string>
+
+    <string name="gate_title">Ajustes para padres</string>
+    <string name="gate_hint_default">Introduce el PIN de 4 dígitos (por defecto 1234)</string>
+    <string name="gate_hint_custom">Introduce el PIN de 4 dígitos</string>
+    <string name="gate_wrong">PIN incorrecto, inténtalo de nuevo</string>
+
+    <string name="settings_title">Control parental</string>
+    <string name="settings_subtitle">Establece un límite diario de uso para cada app. Se bloquea al agotarse.\nFunciona con mando o táctil</string>
+    <string name="toast_service_restarted">Servicio de protección reiniciado</string>
+    <string name="usage_dialog_title">No se encontró Acceso al uso</string>
+    <string name="usage_dialog_body">Ejecuta esto una vez desde un ordenador con adb:\n\nadb shell appops set %1$s GET_USAGE_STATS allow\n\nO abre Ajustes → Aplicaciones → Acceso especial → Acceso al uso → esta app.\nEl script tools/kidguard_adb.py también lo concede automáticamente.</string>
+    <string name="total_confirm_title">Hoy se ha visto %1$s</string>
+    <string name="total_confirm_msg">¿Poner a cero el tiempo usado hoy en todas las apps?\nLos límites diarios no cambian.</string>
+    <string name="toast_total_cleared">Tiempo de hoy puesto a cero</string>
+    <string name="pin_row">Cambiar PIN de padres (4 dígitos)</string>
+    <string name="section_head">Límite diario por app</string>
+    <string name="list_note">El inicio (launcher) no se incluye para no bloquear todo el dispositivo. 0 = sin límite.</string>
+    <string name="search_hint">Buscar apps por nombre o paquete</string>
+
+    <string name="switch_on">● Activado</string>
+    <string name="switch_off">○ Desactivado</string>
+    <string name="switch_label">Control parental</string>
+    <string name="switch_desc_on">Las apps con límite diario se bloquean al agotarse</string>
+    <string name="switch_desc_off">No se aplica ningún límite ni se cuenta el tiempo</string>
+    <string name="switch_row">%1$s    %2$s\n%3$s</string>
+
+    <string name="service_running">● Servicio de protección en marcha</string>
+    <string name="service_stopped">○ Servicio de protección detenido</string>
+    <string name="service_desc">Toca para reiniciar (inicio automático configurado)</string>
+    <string name="service_row">%1$s\n%2$s</string>
+
+    <string name="usage_granted">● Acceso al uso concedido</string>
+    <string name="usage_denied">○ Sin permiso: no se puede contar ni bloquear</string>
+    <string name="usage_desc">Toca para abrir los ajustes; si no aparece, concédelo por adb desde un ordenador</string>
+
+    <string name="overlay_granted">● Permiso de superposición concedido</string>
+    <string name="overlay_denied">○ Falta permiso de superposición: puede que no aparezca el bloqueo</string>
+    <string name="overlay_desc">Toca para permitir Mostrar encima de otras apps (necesario en Android 10+)</string>
+
+    <string name="background_row">Inicio automático / batería\nToca para abrir los detalles de la app; permite inicio automático y batería sin restricciones (en algunos modelos)</string>
+    <string name="total_row">Hoy se ha visto %1$s en total\nPoner a cero todo el tiempo usado hoy (límites sin cambios)</string>
+    <string name="empty_no_apps">No hay apps para configurar</string>
+    <string name="empty_no_match">Ninguna app coincide con %1$s</string>
+
+    <string name="status_used_over">Usado %1$s / %2$d min</string>
+    <string name="status_locked_suffix">   Bloqueada</string>
+    <string name="status_used_unlimited">Usado %1$s    Sin límite</string>
+
+    <string name="limit_unlimited">Sin límite</string>
+    <string name="limit_minutes_per_day">%1$d min / día</string>
+    <string name="limit_current_suffix">  (actual)</string>
+    <string name="clear_used">Borrar usado</string>
+    <string name="toast_used_cleared">Tiempo usado hoy de %1$s borrado (límite sin cambios)</string>
+
+    <string name="change_pin_title">Cambiar PIN de padres</string>
+    <string name="change_pin_hint">Introduce un nuevo PIN de 4 dígitos</string>
+    <string name="toast_pin_4_digits">Debe tener 4 dígitos</string>
+    <string name="toast_pin_updated">PIN actualizado</string>
+    <string name="toast_find_app_settings">Busca esta app en Ajustes → Aplicaciones</string>
+
+    <string name="block_title">Por hoy ya es suficiente</string>
+    <string name="block_hint">Introduce el PIN de 4 dígitos para %1$d min más</string>
+    <string name="block_desc">Hoy se ha visto %1$s durante %2$s.\nSe agotó el tiempo disponible. Vuelve mañana.</string>
+    <string name="block_wrong">PIN incorrecto, inténtalo de nuevo.</string>
+    <string name="block_menu_title">Acciones para padres</string>
+    <string name="block_bonus">Añadir %1$d min</string>
+    <string name="block_reset">Reiniciar hoy (borrar usado y dar tiempo completo de nuevo)</string>
+    <string name="block_settings">Abrir ajustes para padres (cambiar límites por app)</string>
+</resources>

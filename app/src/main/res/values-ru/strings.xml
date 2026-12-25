@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Родительский контроль</string>
+
+    <string name="notif_channel_name">Родительский контроль</string>
+    <string name="notif_channel_desc">Состояние службы защиты</string>
+    <string name="notif_title_guard">Родительский контроль активен</string>
+    <string name="notif_title_need_usage">Родительский контроль: нужен доступ к использованию</string>
+    <string name="notif_text_guard">Дневные лимиты времени по приложениям</string>
+    <string name="notif_text_need_usage">Нажмите, чтобы узнать, как выдать доступ</string>
+
+    <string name="duration_minutes">%1$d мин</string>
+    <string name="duration_hours_minutes">%1$d ч %2$d мин</string>
+
+    <string name="cancel">Отмена</string>
+    <string name="save">Сохранить</string>
+    <string name="got_it">Понятно</string>
+    <string name="clear">Сбросить</string>
+
+    <string name="gate_title">Родительские настройки</string>
+    <string name="gate_hint_default">Введите 4-значный родительский PIN (по умолчанию 1234)</string>
+    <string name="gate_hint_custom">Введите 4-значный родительский PIN</string>
+    <string name="gate_wrong">Неверный PIN, попробуйте снова</string>
+
+    <string name="settings_title">Родительский контроль</string>
+    <string name="settings_subtitle">Задайте дневной лимит для каждого приложения. По истечении времени оно блокируется.\nРаботает с пультом и сенсором</string>
+    <string name="toast_service_restarted">Служба защиты перезапущена</string>
+    <string name="usage_dialog_title">Экран «Доступ к использованию» не найден</string>
+    <string name="usage_dialog_body">Выполните один раз на компьютере через adb:\n\nadb shell appops set %1$s GET_USAGE_STATS allow\n\nИли откройте Настройки → Приложения → Особый доступ → Доступ к использованию → это приложение.\nСкрипт tools/kidguard_adb.py тоже выдаёт доступ автоматически.</string>
+    <string name="total_confirm_title">Сегодня просмотрено: %1$s</string>
+    <string name="total_confirm_msg">Сбросить использованное время всех приложений за сегодня?\nДневные лимиты останутся прежними.</string>
+    <string name="toast_total_cleared">Использованное время за сегодня сброшено</string>
+    <string name="pin_row">Изменить родительский PIN (4 цифры)</string>
+    <string name="section_head">Дневной лимит по приложениям</string>
+    <string name="list_note">Рабочий стол (лаунчер) исключён, чтобы не заблокировать всё устройство. 0 = без ограничений.</string>
+    <string name="search_hint">Поиск приложений по названию или пакету</string>
+
+    <string name="switch_on">● Вкл</string>
+    <string name="switch_off">○ Выкл</string>
+    <string name="switch_label">Родительский контроль</string>
+    <string name="switch_desc_on">Приложения с лимитом блокируются по истечении времени</string>
+    <string name="switch_desc_off">Ограничения не действуют, время не учитывается</string>
+    <string name="switch_row">%1$s    %2$s\n%3$s</string>
+
+    <string name="service_running">● Служба защиты работает</string>
+    <string name="service_stopped">○ Служба защиты не работает</string>
+    <string name="service_desc">Нажмите для перезапуска (автозапуск настроен)</string>
+    <string name="service_row">%1$s\n%2$s</string>
+
+    <string name="usage_granted">● Доступ к использованию выдан</string>
+    <string name="usage_denied">○ Не выдан: нельзя считать время и блокировать</string>
+    <string name="usage_desc">Нажмите, чтобы открыть настройки; если пункта нет, выдайте доступ через adb с компьютера</string>
+
+    <string name="overlay_granted">● Разрешение на наложение выдано</string>
+    <string name="overlay_denied">○ Нет разрешения на наложение: экран блокировки может не появиться</string>
+    <string name="overlay_desc">Нажмите, чтобы разрешить «Поверх других приложений» (нужно на Android 10+)</string>
+
+    <string name="background_row">Автозапуск / батарея\nНажмите, чтобы открыть сведения о приложении; разрешите автозапуск и работу без ограничений батареи (нужно на некоторых моделях)</string>
+    <string name="total_row">Всего за сегодня: %1$s\nСбросить всё использованное время за сегодня (лимиты не меняются)</string>
+    <string name="empty_no_apps">Нет приложений для настройки</string>
+    <string name="empty_no_match">Нет приложений по запросу %1$s</string>
+
+    <string name="status_used_over">Использовано %1$s / %2$d мин</string>
+    <string name="status_locked_suffix">   Заблокировано</string>
+    <string name="status_used_unlimited">Использовано %1$s    Без лимита</string>
+
+    <string name="limit_unlimited">Без лимита</string>
+    <string name="limit_minutes_per_day">%1$d мин / день</string>
+    <string name="limit_current_suffix">  (текущий)</string>
+    <string name="clear_used">Сбросить использованное</string>
+    <string name="toast_used_cleared">Использованное время %1$s за сегодня сброшено (лимит не изменён)</string>
+
+    <string name="change_pin_title">Изменить родительский PIN</string>
+    <string name="change_pin_hint">Введите новые 4 цифры</string>
+    <string name="toast_pin_4_digits">Нужно 4 цифры</string>
+    <string name="toast_pin_updated">PIN обновлён</string>
+    <string name="toast_find_app_settings">Найдите это приложение в Настройки → Приложения</string>
+
+    <string name="block_title">На сегодня хватит</string>
+    <string name="block_hint">Введите 4-значный родительский PIN, чтобы получить ещё %1$d мин</string>
+    <string name="block_desc">Сегодня на %1$s потрачено %2$s.\nЛимит исчерпан. Возвращайтесь завтра.</string>
+    <string name="block_wrong">Неверный PIN, попробуйте снова.</string>
+    <string name="block_menu_title">Действия родителя</string>
+    <string name="block_bonus">Добавить %1$d мин</string>
+    <string name="block_reset">Сбросить сегодня (очистить использованное и снова дать полный лимит)</string>
+    <string name="block_settings">Открыть родительские настройки (изменить лимиты приложений)</string>
+</resources>

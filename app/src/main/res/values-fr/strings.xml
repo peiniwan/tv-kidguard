@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Contrôle parental</string>
+
+    <string name="notif_channel_name">Contrôle parental</string>
+    <string name="notif_channel_desc">État du service de protection</string>
+    <string name="notif_title_guard">Protection parentale active</string>
+    <string name="notif_title_need_usage">Contrôle parental : accès à l’utilisation requis</string>
+    <string name="notif_text_guard">Limites de temps quotidiennes par app</string>
+    <string name="notif_text_need_usage">Touchez pour voir comment autoriser</string>
+
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+
+    <string name="cancel">Annuler</string>
+    <string name="save">Enregistrer</string>
+    <string name="got_it">Compris</string>
+    <string name="clear">Réinitialiser</string>
+
+    <string name="gate_title">Réglages parentaux</string>
+    <string name="gate_hint_default">Saisissez le PIN parental à 4 chiffres (par défaut 1234)</string>
+    <string name="gate_hint_custom">Saisissez le PIN parental à 4 chiffres</string>
+    <string name="gate_wrong">PIN incorrect, réessayez</string>
+
+    <string name="settings_title">Contrôle parental</string>
+    <string name="settings_subtitle">Définissez une limite quotidienne par app. Elle se verrouille une fois atteinte.\nFonctionne avec télécommande ou tactile</string>
+    <string name="toast_service_restarted">Service de protection redémarré</string>
+    <string name="usage_dialog_title">Écran d’accès à l’utilisation introuvable</string>
+    <string name="usage_dialog_body">Exécutez ceci une fois depuis un ordinateur avec adb :\n\nadb shell appops set %1$s GET_USAGE_STATS allow\n\nOu ouvrez Paramètres → Applications → Accès spéciaux → Accès à l’utilisation → cette app.\nLe script tools/kidguard_adb.py accorde aussi l’accès automatiquement.</string>
+    <string name="total_confirm_title">Temps regardé aujourd’hui : %1$s</string>
+    <string name="total_confirm_msg">Réinitialiser le temps utilisé aujourd’hui pour toutes les apps ?\nLes limites quotidiennes restent inchangées.</string>
+    <string name="toast_total_cleared">Temps d’utilisation du jour réinitialisé</string>
+    <string name="pin_row">Modifier le PIN parental (4 chiffres)</string>
+    <string name="section_head">Limite quotidienne par app</string>
+    <string name="list_note">Le lanceur (accueil) est exclu pour ne jamais bloquer tout l’appareil. 0 = aucune limite.</string>
+    <string name="search_hint">Rechercher les apps par nom ou paquet</string>
+
+    <string name="switch_on">● Activé</string>
+    <string name="switch_off">○ Désactivé</string>
+    <string name="switch_label">Contrôle parental</string>
+    <string name="switch_desc_on">Les apps limitées se verrouillent une fois le temps écoulé</string>
+    <string name="switch_desc_off">Aucune limite appliquée et aucun temps compté</string>
+    <string name="switch_row">%1$s    %2$s\n%3$s</string>
+
+    <string name="service_running">● Service de protection actif</string>
+    <string name="service_stopped">○ Service de protection arrêté</string>
+    <string name="service_desc">Touchez pour redémarrer (démarrage auto configuré)</string>
+    <string name="service_row">%1$s\n%2$s</string>
+
+    <string name="usage_granted">● Accès à l’utilisation accordé</string>
+    <string name="usage_denied">○ Non accordé : impossible de compter ou bloquer</string>
+    <string name="usage_desc">Touchez pour ouvrir les paramètres ; sinon, accordez via adb depuis un ordinateur</string>
+
+    <string name="overlay_granted">● Autorisation de superposition accordée</string>
+    <string name="overlay_denied">○ Autorisation de superposition manquante : l’écran de blocage peut ne pas s’afficher</string>
+    <string name="overlay_desc">Touchez pour autoriser Afficher par-dessus les autres apps (requis sur Android 10+)</string>
+
+    <string name="background_row">Démarrage automatique / batterie\nTouchez pour ouvrir les détails de l’app ; autorisez le démarrage auto et la batterie sans restriction (selon le modèle)</string>
+    <string name="total_row">Temps total regardé aujourd’hui : %1$s\nRéinitialiser tout le temps utilisé aujourd’hui (limites inchangées)</string>
+    <string name="empty_no_apps">Aucune app à configurer</string>
+    <string name="empty_no_match">Aucune app ne correspond à %1$s</string>
+
+    <string name="status_used_over">Utilisé %1$s / %2$d min</string>
+    <string name="status_locked_suffix">   Verrouillé</string>
+    <string name="status_used_unlimited">Utilisé %1$s    Sans limite</string>
+
+    <string name="limit_unlimited">Sans limite</string>
+    <string name="limit_minutes_per_day">%1$d min / jour</string>
+    <string name="limit_current_suffix">  (actuel)</string>
+    <string name="clear_used">Effacer utilisé</string>
+    <string name="toast_used_cleared">Temps utilisé aujourd’hui pour %1$s effacé (limite inchangée)</string>
+
+    <string name="change_pin_title">Modifier le PIN parental</string>
+    <string name="change_pin_hint">Saisissez un nouveau PIN à 4 chiffres</string>
+    <string name="toast_pin_4_digits">Doit contenir 4 chiffres</string>
+    <string name="toast_pin_updated">PIN mis à jour</string>
+    <string name="toast_find_app_settings">Trouvez cette app dans Paramètres → Applications</string>
+
+    <string name="block_title">C’est assez pour aujourd’hui</string>
+    <string name="block_hint">Saisissez le PIN parental à 4 chiffres pour %1$d min de plus</string>
+    <string name="block_desc">Temps passé sur %1$s aujourd’hui : %2$s.\nLe quota est épuisé. Revenez demain.</string>
+    <string name="block_wrong">PIN incorrect, réessayez.</string>
+    <string name="block_menu_title">Actions parentales</string>
+    <string name="block_bonus">Ajouter %1$d min</string>
+    <string name="block_reset">Réinitialiser aujourd’hui (effacer utilisé et redonner tout le quota)</string>
+    <string name="block_settings">Ouvrir les réglages parentaux (modifier les limites par app)</string>
+</resources>

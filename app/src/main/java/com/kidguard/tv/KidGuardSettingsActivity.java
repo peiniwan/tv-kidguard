@@ -155,8 +155,8 @@ public final class KidGuardSettingsActivity extends Activity {
 
     private String gateHintText() {
         return KidGuard.DEFAULT_PIN.equals(KidGuard.pin(this))
-                ? "请输入 4 位家长密码（出厂默认 1234）"
-                : "请输入 4 位家长密码";
+                ? getString(R.string.gate_hint_default)
+                : getString(R.string.gate_hint_custom);
     }
 
     private View buildUi() {
@@ -170,14 +170,14 @@ public final class KidGuardSettingsActivity extends Activity {
         scroll.addView(root);
 
         TextView title = new TextView(this);
-        title.setText("家长控制");
+        title.setText(R.string.settings_title);
         title.setTextColor(COLOR_TEXT);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26);
         title.setPadding(0, 0, 0, dp(4));
         root.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("为每个应用设置每天能看多久，到点就锁住\n遥控器 / 手指都能操作");
+        sub.setText(R.string.settings_subtitle);
         sub.setTextColor(COLOR_DIM);
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         sub.setPadding(0, 0, 0, dp(18));
@@ -194,7 +194,7 @@ public final class KidGuardSettingsActivity extends Activity {
         serviceRow.setOnClickListener(v -> {
             KidGuardService.start(this);
             KidGuardService.scheduleWatchdog(this);
-            toast("守护服务已重新启动");
+            toast(getString(R.string.toast_service_restarted));
             refresh();
         });
 
@@ -204,12 +204,9 @@ public final class KidGuardSettingsActivity extends Activity {
                 startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS));
             } catch (RuntimeException e) {
                 // Some TV firmwares remove this Settings entry. The adb grant always works.
-                KidDialog.alert(this, "找不到「使用情况访问」",
-                        "用电脑通过 adb 运行一次：\n\nadb shell appops set "
-                                + getPackageName() + " GET_USAGE_STATS allow\n\n"
-                                + "或在系统设置里依次打开：\n设置 → 应用 → 特殊应用权限 → 使用情况访问 → 本应用。\n"
-                                + "仓库里的 tools/kidguard_adb.py 也会自动授权。",
-                        "知道了", null);
+                KidDialog.alert(this, getString(R.string.usage_dialog_title),
+                        getString(R.string.usage_dialog_body, getPackageName()),
+                        getString(R.string.got_it), null);
             }
         });
 
@@ -221,32 +218,33 @@ public final class KidGuardSettingsActivity extends Activity {
 
         totalRow = addRow(root, "");
         totalRow.setOnClickListener(v -> KidDialog.confirm(this,
-                "今天已看 " + KidGuard.formatDuration(KidGuard.totalUsedSeconds(this)),
-                "把所有应用今天的已用时长清零？\n各应用的每天限额保持不变。", "清零", () -> {
+                getString(R.string.total_confirm_title,
+                        KidGuard.formatDuration(this, KidGuard.totalUsedSeconds(this))),
+                getString(R.string.total_confirm_msg), getString(R.string.clear), () -> {
                     KidGuard.resetAllToday(this);
                     refresh();
-                    toast("今天的用量已清零");
+                    toast(getString(R.string.toast_total_cleared));
                 }));
 
-        pinRow = addRow(root, "修改家长密码（当前 4 位）");
+        pinRow = addRow(root, getString(R.string.pin_row));
         pinRow.setOnClickListener(v -> changePin());
 
         TextView head = new TextView(this);
-        head.setText("每个应用能看多久");
+        head.setText(R.string.section_head);
         head.setTextColor(COLOR_TEXT);
         head.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
         head.setPadding(0, dp(22), 0, dp(10));
         root.addView(head);
 
         TextView note = new TextView(this);
-        note.setText("桌面（启动器）不列入，避免把整台设备锁住。0 = 不限时长。");
+        note.setText(R.string.list_note);
         note.setTextColor(COLOR_DIM);
         note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         note.setPadding(0, 0, 0, dp(10));
         root.addView(note);
 
         searchBox = new EditText(this);
-        searchBox.setHint("搜索应用：名称或包名");
+        searchBox.setHint(R.string.search_hint);
         searchBox.setHintTextColor(COLOR_DIM);
         searchBox.setTextColor(COLOR_TEXT);
         searchBox.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
@@ -291,7 +289,7 @@ public final class KidGuardSettingsActivity extends Activity {
         box.setBackgroundColor(COLOR_BG);
 
         TextView title = new TextView(this);
-        title.setText("家长设置");
+        title.setText(R.string.gate_title);
         title.setTextColor(COLOR_TEXT);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 28);
         title.setGravity(Gravity.CENTER);
@@ -313,7 +311,7 @@ public final class KidGuardSettingsActivity extends Activity {
             } else {
                 gatePad.reset();
                 gatePad.focus();
-                gateHint.setText("密码不对，再试一次");
+                gateHint.setText(R.string.gate_wrong);
                 gateHint.setTextColor(COLOR_BAD);
             }
         });
@@ -324,17 +322,22 @@ public final class KidGuardSettingsActivity extends Activity {
 
     private void refresh() {
         boolean on = KidGuard.enabled(this);
-        switchRow.setText((on ? "● 已开启" : "○ 已关闭") + "    家长控制\n"
-                + (on ? "设了时长的应用到点会锁住" : "不限制任何应用，用量也不计入"));
+        switchRow.setText(getString(R.string.switch_row,
+                getString(on ? R.string.switch_on : R.string.switch_off),
+                getString(R.string.switch_label),
+                getString(on ? R.string.switch_desc_on : R.string.switch_desc_off)));
         switchRow.setTextColor(on ? COLOR_ON : COLOR_DIM);
 
         boolean alive = KidGuardService.isRunning();
-        serviceRow.setText((alive ? "● 守护服务运行中" : "○ 守护服务未运行") + "\n点这里重新启动（开机自启已配置）");
+        serviceRow.setText(getString(R.string.service_row,
+                getString(alive ? R.string.service_running : R.string.service_stopped),
+                getString(R.string.service_desc)));
         serviceRow.setTextColor(alive ? COLOR_ON : COLOR_BAD);
 
         boolean granted = KidGuardService.hasUsageAccess(this);
-        permissionRow.setText((granted ? "● 使用情况访问已授权" : "○ 未授权：无法计时，也不会拦截")
-                + "\n点这里打开系统设置；没有入口时用电脑跑 adb 授权");
+        permissionRow.setText(getString(R.string.service_row,
+                getString(granted ? R.string.usage_granted : R.string.usage_denied),
+                getString(R.string.usage_desc)));
         permissionRow.setTextColor(granted ? COLOR_ON : COLOR_BAD);
 
         // Android 10+ blocks background activity starts; holding the overlay permission lifts that.
@@ -342,17 +345,18 @@ public final class KidGuardSettingsActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 29) {
             overlayRow.setVisibility(View.VISIBLE);
             boolean overlay = Settings.canDrawOverlays(this);
-            overlayRow.setText((overlay ? "● 悬浮窗权限已授权" : "○ 悬浮窗权限未授权：到点可能弹不出拦截页")
-                    + "\n点这里开启「显示在其他应用上层」（Android 10+ 需要）");
+            overlayRow.setText(getString(R.string.service_row,
+                    getString(overlay ? R.string.overlay_granted : R.string.overlay_denied),
+                    getString(R.string.overlay_desc)));
             overlayRow.setTextColor(overlay ? COLOR_ON : COLOR_BAD);
         } else {
             overlayRow.setVisibility(View.GONE);
         }
 
-        backgroundRow.setText("系统自启动 / 省电设置\n点这里打开应用详情，允许自启动、电池不限制（部分机型需要）");
+        backgroundRow.setText(R.string.background_row);
 
-        totalRow.setText("今天总共看了 " + KidGuard.formatDuration(KidGuard.totalUsedSeconds(this))
-                + "\n清零今天所有已用时长（各应用限额不变）");
+        totalRow.setText(getString(R.string.total_row,
+                KidGuard.formatDuration(this, KidGuard.totalUsedSeconds(this))));
 
         refreshApps();
     }
@@ -378,7 +382,9 @@ public final class KidGuardSettingsActivity extends Activity {
         }
         if (shown == 0) {
             TextView empty = new TextView(this);
-            empty.setText(query.isEmpty() ? "没有可设置的应用" : "没有匹配「" + raw + "」的应用");
+            empty.setText(query.isEmpty()
+                    ? getString(R.string.empty_no_apps)
+                    : getString(R.string.empty_no_match, raw));
             empty.setTextColor(COLOR_DIM);
             empty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             empty.setPadding(dp(4), dp(10), dp(4), dp(10));
@@ -408,12 +414,13 @@ public final class KidGuardSettingsActivity extends Activity {
         int limit = KidGuard.limitMinutes(this, pkg);
         long used = KidGuard.usedSeconds(this, pkg);
         String status;
+        String usedText = KidGuard.formatDuration(this, used);
         if (limit > 0) {
             long left = KidGuard.remainingSeconds(this, pkg);
-            status = "已用 " + KidGuard.formatDuration(used) + " / " + limit + " 分钟"
-                    + (left == 0 ? "   已锁" : "");
+            status = getString(R.string.status_used_over, usedText, limit)
+                    + (left == 0 ? getString(R.string.status_locked_suffix) : "");
         } else {
-            status = "已用 " + KidGuard.formatDuration(used) + "    不限";
+            status = getString(R.string.status_used_unlimited, usedText);
         }
         TextView row = addRow(appList, label + "\n" + status);
         row.setTag(pkg);
@@ -426,8 +433,10 @@ public final class KidGuardSettingsActivity extends Activity {
         int current = KidGuard.limitMinutes(this, pkg);
         String[] items = new String[LIMIT_CHOICES.length];
         for (int i = 0; i < LIMIT_CHOICES.length; i++) {
-            items[i] = (LIMIT_CHOICES[i] == 0 ? "不限时长" : LIMIT_CHOICES[i] + " 分钟 / 天")
-                    + (LIMIT_CHOICES[i] == current ? "  （当前）" : "");
+            items[i] = (LIMIT_CHOICES[i] == 0
+                    ? getString(R.string.limit_unlimited)
+                    : getString(R.string.limit_minutes_per_day, LIMIT_CHOICES[i]))
+                    + (LIMIT_CHOICES[i] == current ? getString(R.string.limit_current_suffix) : "");
         }
         KidDialog.choose(this, label, items, which -> {
             KidGuard.setLimitMinutes(this, pkg, LIMIT_CHOICES[which]);
@@ -437,22 +446,23 @@ public final class KidGuardSettingsActivity extends Activity {
             KidGuardService.start(this);
             pendingFocusPkg = pkg;
             refresh();
-        }, "清零已用", () -> {
+        }, getString(R.string.clear_used), () -> {
             KidGuard.resetToday(this, pkg);
             pendingFocusPkg = pkg;
             refresh();
-            toast(label + " 今天的已用时长已清零（限额不变）");
+            toast(getString(R.string.toast_used_cleared, label));
         });
     }
 
     private void changePin() {
-        KidDialog.inputPin(this, "修改家长密码", "输入新的 4 位数字", value -> {
+        KidDialog.inputPin(this, getString(R.string.change_pin_title),
+                getString(R.string.change_pin_hint), value -> {
             if (!value.matches("\\d{4}")) {
-                toast("必须是 4 位数字");
+                toast(getString(R.string.toast_pin_4_digits));
                 return;
             }
             KidGuard.setPin(this, value);
-            toast("密码已更新");
+            toast(getString(R.string.toast_pin_updated));
         });
     }
 
@@ -472,7 +482,7 @@ public final class KidGuardSettingsActivity extends Activity {
             startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.parse("package:" + getPackageName())));
         } catch (RuntimeException e) {
-            toast("请到系统设置 → 应用里找到本应用");
+            toast(getString(R.string.toast_find_app_settings));
         }
     }
 

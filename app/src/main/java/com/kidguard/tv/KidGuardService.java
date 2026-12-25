@@ -153,9 +153,9 @@ public class KidGuardService extends Service {
     private Notification notification(boolean needsPermission) {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm != null) {
-            NotificationChannel ch = new NotificationChannel(CHANNEL_ID, "家长控制",
+            NotificationChannel ch = new NotificationChannel(CHANNEL_ID, getString(R.string.notif_channel_name),
                     NotificationManager.IMPORTANCE_MIN);
-            ch.setDescription("守护服务状态");
+            ch.setDescription(getString(R.string.notif_channel_desc));
             nm.createNotificationChannel(ch);
         }
         Intent open = new Intent(this, KidGuardSettingsActivity.class);
@@ -165,8 +165,12 @@ public class KidGuardService extends Service {
                 ? new Notification.Builder(this, CHANNEL_ID)
                 : new Notification.Builder(this);
         b.setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle(needsPermission ? "家长控制：需要开启使用情况访问" : "家长控制守护中")
-                .setContentText(needsPermission ? "点这里查看授权方法" : "按应用限制每天观看时长")
+                .setContentTitle(needsPermission
+                        ? getString(R.string.notif_title_need_usage)
+                        : getString(R.string.notif_title_guard))
+                .setContentText(needsPermission
+                        ? getString(R.string.notif_text_need_usage)
+                        : getString(R.string.notif_text_guard))
                 .setContentIntent(content)
                 .setOngoing(true)
                 .setPriority(Notification.PRIORITY_MIN)

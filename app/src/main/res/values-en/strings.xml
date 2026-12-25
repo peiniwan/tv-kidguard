@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Parental Control</string>
+
+    <string name="notif_channel_name">Parental Control</string>
+    <string name="notif_channel_desc">Guard service status</string>
+    <string name="notif_title_guard">Parental guard active</string>
+    <string name="notif_title_need_usage">Parental Control: usage access needed</string>
+    <string name="notif_text_guard">Daily screen-time limits by app</string>
+    <string name="notif_text_need_usage">Tap to see how to grant access</string>
+
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="got_it">Got it</string>
+    <string name="clear">Clear</string>
+
+    <string name="gate_title">Parent settings</string>
+    <string name="gate_hint_default">Enter the 4-digit parent PIN (default 1234)</string>
+    <string name="gate_hint_custom">Enter the 4-digit parent PIN</string>
+    <string name="gate_wrong">Wrong PIN, try again</string>
+
+    <string name="settings_title">Parental Control</string>
+    <string name="settings_subtitle">Set a daily watch limit for each app. It locks when time is up.\nWorks with remote or touch</string>
+    <string name="toast_service_restarted">Guard service restarted</string>
+    <string name="usage_dialog_title">Usage access screen not found</string>
+    <string name="usage_dialog_body">Run this once from a computer with adb:\n\nadb shell appops set %1$s GET_USAGE_STATS allow\n\nOr open Settings → Apps → Special app access → Usage access → this app.\nThe tools/kidguard_adb.py script grants it automatically too.</string>
+    <string name="total_confirm_title">Watched %1$s today</string>
+    <string name="total_confirm_msg">Clear today\'s used time for all apps?\nDaily limits stay unchanged.</string>
+    <string name="toast_total_cleared">Today\'s usage cleared</string>
+    <string name="pin_row">Change parent PIN (4 digits)</string>
+    <string name="section_head">Daily limit per app</string>
+    <string name="list_note">Home launchers are excluded so the device can never lock completely. 0 = no limit.</string>
+    <string name="search_hint">Search apps by name or package</string>
+
+    <string name="switch_on">● On</string>
+    <string name="switch_off">○ Off</string>
+    <string name="switch_label">Parental Control</string>
+    <string name="switch_desc_on">Apps with a daily limit lock when time is up</string>
+    <string name="switch_desc_off">No limits apply and no time is counted</string>
+    <string name="switch_row">%1$s    %2$s\n%3$s</string>
+
+    <string name="service_running">● Guard service running</string>
+    <string name="service_stopped">○ Guard service not running</string>
+    <string name="service_desc">Tap to restart (auto-start is configured)</string>
+    <string name="service_row">%1$s\n%2$s</string>
+
+    <string name="usage_granted">● Usage access granted</string>
+    <string name="usage_denied">○ Not granted: cannot count or block</string>
+    <string name="usage_desc">Tap to open system settings; if missing, grant via adb from a computer</string>
+
+    <string name="overlay_granted">● Overlay permission granted</string>
+    <string name="overlay_denied">○ Overlay permission missing: block screen may not appear</string>
+    <string name="overlay_desc">Tap to allow Display over other apps (needed on Android 10+)</string>
+
+    <string name="background_row">Autostart / battery settings\nTap to open app details; allow autostart and unrestricted battery (some models)</string>
+    <string name="total_row">Watched %1$s in total today\nClear all of today\'s used time (limits stay unchanged)</string>
+    <string name="empty_no_apps">No apps to configure</string>
+    <string name="empty_no_match">No apps match %1$s</string>
+
+    <string name="status_used_over">Used %1$s / %2$d min</string>
+    <string name="status_locked_suffix">   Locked</string>
+    <string name="status_used_unlimited">Used %1$s    No limit</string>
+
+    <string name="limit_unlimited">No limit</string>
+    <string name="limit_minutes_per_day">%1$d min / day</string>
+    <string name="limit_current_suffix">  (current)</string>
+    <string name="clear_used">Clear used</string>
+    <string name="toast_used_cleared">%1$s used time today cleared (limit unchanged)</string>
+
+    <string name="change_pin_title">Change parent PIN</string>
+    <string name="change_pin_hint">Enter a new 4-digit PIN</string>
+    <string name="toast_pin_4_digits">Must be 4 digits</string>
+    <string name="toast_pin_updated">PIN updated</string>
+    <string name="toast_find_app_settings">Find this app in Settings → Apps</string>
+
+    <string name="block_title">Time is up for today</string>
+    <string name="block_hint">Enter the 4-digit parent PIN for %1$d more minutes</string>
+    <string name="block_desc">%1$s has been watched for %2$s today.\nThe allowance is used up. Come back tomorrow.</string>
+    <string name="block_wrong">Wrong PIN, try again.</string>
+    <string name="block_menu_title">Parent actions</string>
+    <string name="block_bonus">Add %1$d minutes</string>
+    <string name="block_reset">Reset today (clear used time, grant a full allowance again)</string>
+    <string name="block_settings">Open parent settings (change app limits)</string>
+</resources>

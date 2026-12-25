@@ -4,6 +4,14 @@
 一个 APK 同时支持 **Android TV / 电视盒子（遥控器）** 和 **手机 / 平板（触屏）**。
 只用 Android 框架 API，零第三方依赖，APK 只有几十 KB，不联网、无广告、无统计。
 
+## 语言 / Languages
+
+应用内界面已内置 10 种语言（跟随系统语言，无需手动切换）：
+
+简体中文（默认） · 繁體中文（台灣 / 香港）· English · 日本語 · 한국어 · Español · Português (Brasil) · Deutsch · Français · Русский
+
+新增语言只需在 `app/src/main/res/values-<语言>/strings.xml` 补齐 70 个字符串（`values/strings.xml` 为简中基准，`%1$s` 等占位符数量必须一致）。
+
 ## 功能
 
 - 按 App 设置每日时长（0 / 1 / 15 / 30 / 45 / 60 / 90 / 120 分钟可选）。限额是按需开启的：没设限额的 App 不计时也不拦。

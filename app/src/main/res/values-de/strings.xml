@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kindersicherung</string>
+
+    <string name="notif_channel_name">Kindersicherung</string>
+    <string name="notif_channel_desc">Status des Schutzdienstes</string>
+    <string name="notif_title_guard">Kindersicherung aktiv</string>
+    <string name="notif_title_need_usage">Kindersicherung: Nutzungszugriff erforderlich</string>
+    <string name="notif_text_guard">Tägliche Bildschirmzeit pro App begrenzen</string>
+    <string name="notif_text_need_usage">Tippen, um die Freigabe zu sehen</string>
+
+    <string name="duration_minutes">%1$d Min.</string>
+    <string name="duration_hours_minutes">%1$d Std. %2$d Min.</string>
+
+    <string name="cancel">Abbrechen</string>
+    <string name="save">Speichern</string>
+    <string name="got_it">Verstanden</string>
+    <string name="clear">Zurücksetzen</string>
+
+    <string name="gate_title">Eltern-Einstellungen</string>
+    <string name="gate_hint_default">4-stellige Eltern-PIN eingeben (Standard 1234)</string>
+    <string name="gate_hint_custom">4-stellige Eltern-PIN eingeben</string>
+    <string name="gate_wrong">Falsche PIN, bitte erneut versuchen</string>
+
+    <string name="settings_title">Kindersicherung</string>
+    <string name="settings_subtitle">Lege pro App ein tägliches Zeitlimit fest. Bei Ablauf wird gesperrt.\nFunktioniert mit Fernbedienung und Touch</string>
+    <string name="toast_service_restarted">Schutzdienst neu gestartet</string>
+    <string name="usage_dialog_title">„Nutzungszugriff“ nicht gefunden</string>
+    <string name="usage_dialog_body">Einmalig am Computer mit adb ausführen:\n\nadb shell appops set %1$s GET_USAGE_STATS allow\n\nOder Einstellungen → Apps → Spezieller App-Zugriff → Nutzungszugriff → diese App öffnen.\nDas Skript tools/kidguard_adb.py erteilt die Freigabe ebenfalls automatisch.</string>
+    <string name="total_confirm_title">Heute bereits %1$s gesehen</string>
+    <string name="total_confirm_msg">Genutzte Zeit aller Apps für heute auf null setzen?\nDie täglichen Limits bleiben unverändert.</string>
+    <string name="toast_total_cleared">Heutige Nutzung zurückgesetzt</string>
+    <string name="pin_row">Eltern-PIN ändern (4 Ziffern)</string>
+    <string name="section_head">Tägliches Limit pro App</string>
+    <string name="list_note">Startbildschirm (Launcher) wird ausgelassen, damit das Gerät nie komplett gesperrt wird. 0 = kein Limit.</string>
+    <string name="search_hint">Apps nach Name oder Paket suchen</string>
+
+    <string name="switch_on">● Ein</string>
+    <string name="switch_off">○ Aus</string>
+    <string name="switch_label">Kindersicherung</string>
+    <string name="switch_desc_on">Apps mit Tageslimit werden bei Ablauf gesperrt</string>
+    <string name="switch_desc_off">Keine Limits aktiv und es wird keine Zeit gezählt</string>
+    <string name="switch_row">%1$s    %2$s\n%3$s</string>
+
+    <string name="service_running">● Schutzdienst läuft</string>
+    <string name="service_stopped">○ Schutzdienst nicht aktiv</string>
+    <string name="service_desc">Tippen zum Neustart (Autostart ist eingerichtet)</string>
+    <string name="service_row">%1$s\n%2$s</string>
+
+    <string name="usage_granted">● Nutzungszugriff erteilt</string>
+    <string name="usage_denied">○ Nicht erteilt: kein Zählen und Sperren möglich</string>
+    <string name="usage_desc">Tippen für die Systemeinstellungen; falls fehlend, per adb am Computer erteilen</string>
+
+    <string name="overlay_granted">● Berechtigung zum Überlagern erteilt</string>
+    <string name="overlay_denied">○ Überlagerungsberechtigung fehlt: Sperrbildschirm erscheint evtl. nicht</string>
+    <string name="overlay_desc">Tippen, um „Über anderen Apps anzeigen“ zu erlauben (ab Android 10 nötig)</string>
+
+    <string name="background_row">Autostart / Akku-Einstellungen\nTippen für App-Infos; Autostart erlauben und Akku ohne Einschränkung (bei manchen Modellen nötig)</string>
+    <string name="total_row">Heute insgesamt %1$s gesehen\nGesamte heutige Nutzungszeit auf null setzen (Limits bleiben unverändert)</string>
+    <string name="empty_no_apps">Keine Apps zum Einrichten</string>
+    <string name="empty_no_match">Keine App passt zu %1$s</string>
+
+    <string name="status_used_over">Genutzt %1$s / %2$d Min.</string>
+    <string name="status_locked_suffix">   Gesperrt</string>
+    <string name="status_used_unlimited">Genutzt %1$s    Kein Limit</string>
+
+    <string name="limit_unlimited">Kein Limit</string>
+    <string name="limit_minutes_per_day">%1$d Min. / Tag</string>
+    <string name="limit_current_suffix">  (aktuell)</string>
+    <string name="clear_used">Genutzt zurücksetzen</string>
+    <string name="toast_used_cleared">Heutige Nutzungszeit von %1$s gelöscht (Limit bleibt)</string>
+
+    <string name="change_pin_title">Eltern-PIN ändern</string>
+    <string name="change_pin_hint">Neue 4-stellige Ziffern eingeben</string>
+    <string name="toast_pin_4_digits">Muss aus 4 Ziffern bestehen</string>
+    <string name="toast_pin_updated">PIN aktualisiert</string>
+    <string name="toast_find_app_settings">Diese App unter Einstellungen → Apps finden</string>
+
+    <string name="block_title">Für heute ist Schluss</string>
+    <string name="block_hint">4-stellige Eltern-PIN eingeben für %1$d Min. mehr</string>
+    <string name="block_desc">%1$s wurde heute %2$s gesehen.\nDas Kontingent ist aufgebraucht. Morgen geht es weiter.</string>
+    <string name="block_wrong">Falsche PIN, bitte erneut versuchen.</string>
+    <string name="block_menu_title">Eltern-Aktionen</string>
+    <string name="block_bonus">%1$d Min. mehr geben</string>
+    <string name="block_reset">Heute zurücksetzen (Genutztes löschen, volles Kontingent neu)</string>
+    <string name="block_settings">Eltern-Einstellungen öffnen (Limits pro App ändern)</string>
+</resources>

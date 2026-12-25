@@ -1,4 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">家长控制</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_name">家长控制</string>
+    <string name="notif_channel_desc">守护服务状态</string>
+    <string name="notif_title_guard">家长控制守护中</string>
+    <string name="notif_title_need_usage">家长控制：需要开启使用情况访问</string>
+    <string name="notif_text_guard">按应用限制每天观看时长</string>
+    <string name="notif_text_need_usage">点这里查看授权方法</string>
+
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d 分钟</string>
+    <string name="duration_hours_minutes">%1$d 小时 %2$d 分钟</string>
+
+    <!-- Common -->
+    <string name="cancel">取消</string>
+    <string name="save">保存</string>
+    <string name="got_it">知道了</string>
+    <string name="clear">清零</string>
+
+    <!-- PIN gate -->
+    <string name="gate_title">家长设置</string>
+    <string name="gate_hint_default">请输入 4 位家长密码（出厂默认 1234）</string>
+    <string name="gate_hint_custom">请输入 4 位家长密码</string>
+    <string name="gate_wrong">密码不对，再试一次</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">家长控制</string>
+    <string name="settings_subtitle">为每个应用设置每天能看多久，到点就锁住\n遥控器 / 手指都能操作</string>
+    <string name="toast_service_restarted">守护服务已重新启动</string>
+    <string name="usage_dialog_title">找不到「使用情况访问」</string>
+    <string name="usage_dialog_body">用电脑通过 adb 运行一次：\n\nadb shell appops set %1$s GET_USAGE_STATS allow\n\n或在系统设置里依次打开：\n设置 → 应用 → 特殊应用权限 → 使用情况访问 → 本应用。\n仓库里的 tools/kidguard_adb.py 也会自动授权。</string>
+    <string name="total_confirm_title">今天已看 %1$s</string>
+    <string name="total_confirm_msg">把所有应用今天的已用时长清零？\n各应用的每天限额保持不变。</string>
+    <string name="toast_total_cleared">今天的用量已清零</string>
+    <string name="pin_row">修改家长密码（当前 4 位）</string>
+    <string name="section_head">每个应用能看多久</string>
+    <string name="list_note">桌面（启动器）不列入，避免把整台设备锁住。0 = 不限时长。</string>
+    <string name="search_hint">搜索应用：名称或包名</string>
+
+    <string name="switch_on">● 已开启</string>
+    <string name="switch_off">○ 已关闭</string>
+    <string name="switch_label">家长控制</string>
+    <string name="switch_desc_on">设了时长的应用到点会锁住</string>
+    <string name="switch_desc_off">不限制任何应用，用量也不计入</string>
+    <string name="switch_row">%1$s    %2$s\n%3$s</string>
+
+    <string name="service_running">● 守护服务运行中</string>
+    <string name="service_stopped">○ 守护服务未运行</string>
+    <string name="service_desc">点这里重新启动（开机自启已配置）</string>
+    <string name="service_row">%1$s\n%2$s</string>
+
+    <string name="usage_granted">● 使用情况访问已授权</string>
+    <string name="usage_denied">○ 未授权：无法计时，也不会拦截</string>
+    <string name="usage_desc">点这里打开系统设置；没有入口时用电脑跑 adb 授权</string>
+
+    <string name="overlay_granted">● 悬浮窗权限已授权</string>
+    <string name="overlay_denied">○ 悬浮窗权限未授权：到点可能弹不出拦截页</string>
+    <string name="overlay_desc">点这里开启「显示在其他应用上层」（Android 10+ 需要）</string>
+
+    <string name="background_row">系统自启动 / 省电设置\n点这里打开应用详情，允许自启动、电池不限制（部分机型需要）</string>
+    <string name="total_row">今天总共看了 %1$s\n清零今天所有已用时长（各应用限额不变）</string>
+    <string name="empty_no_apps">没有可设置的应用</string>
+    <string name="empty_no_match">没有匹配「%1$s」的应用</string>
+
+    <string name="status_used_over">已用 %1$s / %2$d 分钟</string>
+    <string name="status_locked_suffix">   已锁</string>
+    <string name="status_used_unlimited">已用 %1$s    不限</string>
+
+    <string name="limit_unlimited">不限时长</string>
+    <string name="limit_minutes_per_day">%1$d 分钟 / 天</string>
+    <string name="limit_current_suffix">  （当前）</string>
+    <string name="clear_used">清零已用</string>
+    <string name="toast_used_cleared">%1$s 今天的已用时长已清零（限额不变）</string>
+
+    <string name="change_pin_title">修改家长密码</string>
+    <string name="change_pin_hint">输入新的 4 位数字</string>
+    <string name="toast_pin_4_digits">必须是 4 位数字</string>
+    <string name="toast_pin_updated">密码已更新</string>
+    <string name="toast_find_app_settings">请到系统设置 → 应用里找到本应用</string>
+
+    <!-- Block screen -->
+    <string name="block_title">今天看够啦</string>
+    <string name="block_hint">输入 4 位家长密码，可再获得 %1$d 分钟</string>
+    <string name="block_desc">「%1$s」今天已经看了 %2$s\n这块份额用完了，明天再来。</string>
+    <string name="block_wrong">密码不对，再试一次。</string>
+    <string name="block_menu_title">家长操作</string>
+    <string name="block_bonus">再给 %1$d 分钟</string>
+    <string name="block_reset">重置今天（已用清零，再给一份完整时长）</string>
+    <string name="block_settings">进入家长设置（改各个应用的时长）</string>
 </resources>
