@@ -44,7 +44,9 @@ import java.util.Set;
  */
 public final class KidGuardSettingsActivity extends Activity {
 
-    private static final int[] LIMIT_CHOICES = {0, 1, 15, 30, 45, 60, 90, 120};
+    private static final int[] LIMIT_CHOICES = {0, 1, 15, 20, 30, 45, 60, 90, 120};
+    /** Upper bound for a custom daily limit: one full day. */
+    private static final int MAX_CUSTOM_MINUTES = 1440;
 
     private LinearLayout appList;
     private TextView switchRow;
@@ -432,27 +434,51 @@ public final class KidGuardSettingsActivity extends Activity {
 
     private void pickLimit(String pkg, String label) {
         int current = KidGuard.limitMinutes(this, pkg);
-        String[] items = new String[LIMIT_CHOICES.length];
-        for (int i = 0; i < LIMIT_CHOICES.length; i++) {
+        final int presetCount = LIMIT_CHOICES.length;
+        String[] items = new String[presetCount + 1];
+        for (int i = 0; i < presetCount; i++) {
             items[i] = (LIMIT_CHOICES[i] == 0
                     ? getString(R.string.limit_unlimited)
                     : getString(R.string.limit_minutes_per_day, LIMIT_CHOICES[i]))
                     + (LIMIT_CHOICES[i] == current ? getString(R.string.limit_current_suffix) : "");
         }
+        items[presetCount] = getString(R.string.limit_custom);
         KidDialog.choose(this, label, items, which -> {
-            KidGuard.setLimitMinutes(this, pkg, LIMIT_CHOICES[which]);
-            if (LIMIT_CHOICES[which] > 0 && !KidGuard.enabled(this)) {
-                KidGuard.setEnabled(this, true);
+            if (which == presetCount) {
+                KidDialog.inputNumber(this, getString(R.string.limit_custom_title),
+                        getString(R.string.limit_custom_hint, MAX_CUSTOM_MINUTES), 4, value -> {
+                            int minutes;
+                            try {
+                                minutes = Integer.parseInt(value);
+                            } catch (NumberFormatException e) {
+                                minutes = -1;
+                            }
+                            if (minutes < 1 || minutes > MAX_CUSTOM_MINUTES) {
+                                toast(getString(R.string.toast_limit_range, MAX_CUSTOM_MINUTES));
+                                return;
+                            }
+                            applyLimit(pkg, minutes);
+                        });
+                return;
             }
-            KidGuardService.start(this);
-            pendingFocusPkg = pkg;
-            refresh();
+            applyLimit(pkg, LIMIT_CHOICES[which]);
         }, getString(R.string.clear_used), () -> {
             KidGuard.resetToday(this, pkg);
             pendingFocusPkg = pkg;
             refresh();
             toast(getString(R.string.toast_used_cleared, label));
         });
+    }
+
+    /** Stores a daily limit (0 = unlimited), auto-enables the guard and keeps TV row focus. */
+    private void applyLimit(String pkg, int minutes) {
+        KidGuard.setLimitMinutes(this, pkg, minutes);
+        if (minutes > 0 && !KidGuard.enabled(this)) {
+            KidGuard.setEnabled(this, true);
+        }
+        KidGuardService.start(this);
+        pendingFocusPkg = pkg;
+        refresh();
     }
 
     private void changePin() {

@@ -90,4 +90,8 @@
     <string name="block_bonus">再给 %1$d 分钟</string>
     <string name="block_reset">重置今天（已用清零，再给一份完整时长）</string>
     <string name="block_settings">进入家长设置（改各个应用的时长）</string>
+    <string name="limit_custom">自定义…</string>
+    <string name="limit_custom_title">自定义每天时长</string>
+    <string name="limit_custom_hint">输入每天的分钟数（1–%1$d）</string>
+    <string name="toast_limit_range">请输入 1–%1$d 之间的分钟数</string>
 </resources>

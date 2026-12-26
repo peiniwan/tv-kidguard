@@ -84,4 +84,8 @@
     <string name="block_bonus">Adicionar %1$d min</string>
     <string name="block_reset">Reiniciar hoje (zerar usado e dar uma nova cota completa)</string>
     <string name="block_settings">Abrir ajustes dos pais (alterar limites por app)</string>
+    <string name="limit_custom">Personalizado…</string>
+    <string name="limit_custom_title">Limite diário personalizado</string>
+    <string name="limit_custom_hint">Minutos por dia (1–%1$d)</string>
+    <string name="toast_limit_range">Digite um número de 1 a %1$d</string>
 </resources>

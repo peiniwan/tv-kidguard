@@ -84,4 +84,8 @@
     <string name="block_bonus">%1$d 分追加</string>
     <string name="block_reset">今日をリセット（使用時間をクリアし、もう一度上限分を付与）</string>
     <string name="block_settings">保護者設定を開く（アプリごとの時間を変更）</string>
+    <string name="limit_custom">カスタム…</string>
+    <string name="limit_custom_title">1日の上限をカスタム</string>
+    <string name="limit_custom_hint">1日の分数を入力（1〜%1$d）</string>
+    <string name="toast_limit_range">1〜%1$d の数字を入力してください</string>
 </resources>

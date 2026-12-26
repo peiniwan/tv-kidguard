@@ -84,4 +84,8 @@
     <string name="block_bonus">%1$d분 더 주기</string>
     <string name="block_reset">오늘 초기화 (사용 시간 지우고 전체 시간 다시 부여)</string>
     <string name="block_settings">부모 설정 열기 (앱별 시간 변경)</string>
+    <string name="limit_custom">직접 입력…</string>
+    <string name="limit_custom_title">하루 제한 직접 설정</string>
+    <string name="limit_custom_hint">하루 분 수 입력 (1–%1$d)</string>
+    <string name="toast_limit_range">1–%1$d 사이의 숫자를 입력하세요</string>
 </resources>

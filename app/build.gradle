@@ -27,8 +27,8 @@ android {
         // Runs on Android 6.0+ (API 23), TV or phone. Pure framework APIs: no AndroidX, no native code.
         minSdk 23
         targetSdk 36
-        versionCode 14
-        versionName '1.13'
+        versionCode 15
+        versionName '1.14'
     }
 
     signingConfigs {

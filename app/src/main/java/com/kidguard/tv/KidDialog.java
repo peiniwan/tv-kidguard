@@ -228,14 +228,26 @@ final class KidDialog {
         return box[0];
     }
 
-    /** Single numeric input (4-digit PIN) in the same dark style. */
+    /** Single numeric input (4-digit PIN, masked) in the same dark style. */
     static Dialog inputPin(Activity a, String title, String hint, final TextListener onOk) {
+        return inputNumber(a, title, hint, 4,
+                InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD, onOk);
+    }
+
+    /** Plain numeric input (e.g. custom daily minutes). */
+    static Dialog inputNumber(Activity a, String title, String hint, int maxDigits,
+                              final TextListener onOk) {
+        return inputNumber(a, title, hint, maxDigits, InputType.TYPE_CLASS_NUMBER, onOk);
+    }
+
+    private static Dialog inputNumber(Activity a, String title, String hint, int maxDigits,
+                                      int inputType, final TextListener onOk) {
         LinearLayout root = card(a, title, null);
         final Dialog[] box = new Dialog[1];
 
         final EditText input = new EditText(a);
-        input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
-        input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(4)});
+        input.setInputType(inputType);
+        input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(maxDigits)});
         input.setSingleLine(true);
         input.setImeOptions(EditorInfo.IME_ACTION_DONE);
         input.setHint(hint);

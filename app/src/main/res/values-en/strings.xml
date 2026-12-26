@@ -84,4 +84,8 @@
     <string name="block_bonus">Add %1$d minutes</string>
     <string name="block_reset">Reset today (clear used time, grant a full allowance again)</string>
     <string name="block_settings">Open parent settings (change app limits)</string>
+    <string name="limit_custom">Custom…</string>
+    <string name="limit_custom_title">Custom daily limit</string>
+    <string name="limit_custom_hint">Minutes per day (1–%1$d)</string>
+    <string name="toast_limit_range">Enter a number from 1 to %1$d</string>
 </resources>

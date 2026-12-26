@@ -84,4 +84,8 @@
     <string name="block_bonus">%1$d Min. mehr geben</string>
     <string name="block_reset">Heute zurücksetzen (Genutztes löschen, volles Kontingent neu)</string>
     <string name="block_settings">Eltern-Einstellungen öffnen (Limits pro App ändern)</string>
+    <string name="limit_custom">Eigene…</string>
+    <string name="limit_custom_title">Eigenes Tageslimit</string>
+    <string name="limit_custom_hint">Minuten pro Tag (1–%1$d)</string>
+    <string name="toast_limit_range">Bitte eine Zahl von 1 bis %1$d eingeben</string>
 </resources>

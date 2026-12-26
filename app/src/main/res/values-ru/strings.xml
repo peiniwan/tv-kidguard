@@ -84,4 +84,8 @@
     <string name="block_bonus">Добавить %1$d мин</string>
     <string name="block_reset">Сбросить сегодня (очистить использованное и снова дать полный лимит)</string>
     <string name="block_settings">Открыть родительские настройки (изменить лимиты приложений)</string>
+    <string name="limit_custom">Другой…</string>
+    <string name="limit_custom_title">Свой дневной лимит</string>
+    <string name="limit_custom_hint">Минут в день (1–%1$d)</string>
+    <string name="toast_limit_range">Введите число от 1 до %1$d</string>
 </resources>
