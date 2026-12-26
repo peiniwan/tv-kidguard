@@ -4,13 +4,19 @@
 一个 APK 同时支持 **Android TV / 电视盒子（遥控器）** 和 **手机 / 平板（触屏）**。
 只用 Android 框架 API，零第三方依赖，APK 只有几十 KB，不联网、无广告、无统计。
 
+> **TV 和手机是同一个 APK 吗？是。**
+> 同一个包 `com.kidguard.tv` 里同时声明了普通桌面入口和 Android TV Leanback 入口，并声明触屏非必需；遥控器（方向键 + 数字键）和触屏操作都支持。
+> - **电视和手机都装 `kidguard-x.y.apk`**（sideload 全功能版，即 Releases 里的 `kidguard-x.y.apk`；小米电视刚装的就是它，手机也装这一个即可）。
+> - Google Play 版（`kidguard-x.y-play.aab` / `-play.apk`）同样是这一个包支持双端，只是去掉了无障碍 / 通知监听 / 设备管理器，小米电视开机自启不稳，电视请优先 sideload 版。
+> - 两种 flavor 共用 applicationId，**同一台设备只能装一种**（装另一种会覆盖）。
+
 ## 语言 / Languages
 
 应用内界面已内置 10 种语言（跟随系统语言，无需手动切换）：
 
 简体中文（默认） · 繁體中文（台灣 / 香港）· English · 日本語 · 한국어 · Español · Português (Brasil) · Deutsch · Français · Русский
 
-新增语言只需在 `app/src/main/res/values-<语言>/strings.xml` 补齐 70 个字符串（`values/strings.xml` 为简中基准，`%1$s` 等占位符数量必须一致）。
+新增语言只需在 `app/src/main/res/values-<语言>/strings.xml` 补齐 74 个字符串（`values/strings.xml` 为简中基准，`%1$s` 等占位符数量必须一致）。
 
 ## 功能
 
@@ -28,9 +34,10 @@
 ## 支持范围
 
 - Android 6.0（API 23）及以上；手机、平板、Android TV、电视盒子。
-- **实测（v1.11）**：
+- **实测（v1.11–v1.14）**：
   - Android 6.0.1 小米电视 4A（1280×720，纯遥控器）：安装、`autostart` 注册系统角色、PIN 门禁（方向键与数字键）、搜索框聚焦过滤与收起键盘后退出、限额弹窗滚动/按钮、计时、到点拦截、拦截页 PIN 与家长操作全部通过。
   - Android 7.1.1 坚果手机 OD103（1080×1920 触屏）：安装、PIN 键盘、搜索、限额、到点拦截、家长操作、改 PIN、清零、离开后重上锁、总开关均已实测。
+  - v1.14 新增的 **20 分钟预设 / 自定义分钟数（1–1440）** 已在小米电视上用遥控器真机验证；手机端沿用同一份代码，这版未单独复测。
   - 其他机型未逐一验证；Android 10+ 的悬浮窗弹页、Android 14 的 `specialUse` 前台服务类型、Android 13 通知权限已按系统要求适配，但未在对应系统上实机验证，遇到问题欢迎提 issue。
 - **电视端注意事项（小米电视实测）**：
   - 新装的普通 App 会被小米清理器 force-stop；必须用 `python tools/kidguard_adb.py autostart --host <电视IP>:5555` 注册无障碍 + 通知监听两条系统角色（脚本只追加、不覆盖 Aerial 已有的条目），系统才会在开机/被杀后把它拉起来。只靠 App 内授权不够。**这两条角色只在 sideload 版里（见下方「Play 版与侧载版」）；Play 版没有，小米电视请装 sideload 版。**
